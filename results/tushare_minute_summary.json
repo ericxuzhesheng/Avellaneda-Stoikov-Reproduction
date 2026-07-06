@@ -1,0 +1,43 @@
+{
+  "calibration": {
+    "ts_code": "510300.SH",
+    "start_time": "2026-06-01 09:30:00",
+    "end_time": "2026-06-04 15:00:00",
+    "observations": 964,
+    "median_price": 4.932,
+    "sigma_minute_price": 0.0034567404782687413,
+    "tick_proxy": 0.002,
+    "mean_minute_amount": 13049764.570539419,
+    "mean_minute_volume": 2645463.3143153526
+  },
+  "parameters": {
+    "gamma": 10.0,
+    "k": 1.5,
+    "base_fill_prob": 0.75,
+    "spread_scale": 0.01,
+    "inventory_limit": 20,
+    "seed": 20260706,
+    "level2_available": false,
+    "level2_note": "Tushare minute bars do not include queue depth or order book levels; this is a minute-bar proxy."
+  },
+  "strategies": {
+    "inventory": {
+      "final_nav": 0.15908630197509943,
+      "nav_std": 0.0630028298149916,
+      "inventory_mean": -0.0976116303219107,
+      "inventory_std": 1.8291996667225192,
+      "inventory_abs_mean": 1.4122533748701973,
+      "fill_count": 111,
+      "avg_spread": 0.00407376385452208
+    },
+    "symmetric": {
+      "final_nav": -0.2909388000373099,
+      "nav_std": 0.4230369488454796,
+      "inventory_mean": -9.247144340602285,
+      "inventory_std": 2.3633505513182937,
+      "inventory_abs_mean": 9.247144340602285,
+      "fill_count": 83,
+      "avg_spread": 0.00407376385452208
+    }
+  }
+}

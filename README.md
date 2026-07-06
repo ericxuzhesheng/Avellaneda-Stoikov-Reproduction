@@ -21,7 +21,7 @@
 
 本项目复现 Marco Avellaneda 和 Sasha Stoikov 在 *Quantitative Finance* 发表的经典论文 **High-frequency trading in a limit order book**。核心结论是：做市商不应总是围绕中间价对称挂单，而应围绕库存相关的保留价格报价，用少量利润让渡换取显著的库存风险下降。
 
-在新增的 Tushare 中国 ETF 代理实验中，使用 `510300.SH` 沪深 300 ETF 从 `2021-01-04` 到 `2026-06-30` 的 1328 条日线数据校准价格水平与波动率。当风险厌恶参数 `gamma=10` 时，库存偏斜策略的终端库存标准差为 **5.04**，低于对称报价基准的 **9.96**；利润均值为 **41.53**，略低于对称报价的 **42.08**。
+在新增的 Tushare 中国 ETF 代理实验中，项目先用 `510300.SH` 沪深 300 ETF 日线校准长期尺度，再用 `2026-06-01` 至 `2026-06-04` 的 964 条 1 分钟数据做分钟级回测代理。分钟级结果显示：库存偏斜策略成交 **111** 笔，库存标准差 **1.83**，对称报价基准成交 **83** 笔，库存标准差 **2.36**，且对称报价的平均绝对库存显著更高。
 
 ### 快速导航
 
@@ -78,14 +78,17 @@ Track C 使用 Tushare ETF 日线数据：
 | 字段 | 数值 |
 |---|---:|
 | 标的 | `510300.SH` 沪深 300 ETF |
-| 起始日期 | `2021-01-04` |
-| 结束日期 | `2026-06-30` |
-| 观测数 | 1328 |
+| 日线起始日期 | `2021-01-04` |
+| 日线结束日期 | `2026-06-30` |
+| 日线观测数 | 1328 |
 | 最新收盘价 `s0` | 5.019 |
 | 日频价格波动 `sigma` | 0.0575 |
 | 年化实现波动率 | 18.20% |
+| 分钟级窗口 | `2026-06-01 09:30:00` 至 `2026-06-04 15:00:00` |
+| 分钟级观测数 | 964 |
+| 分钟级价格波动 | 0.00346 |
 
-这里的日线数据只用于校准价格尺度和波动率，不代表真实盘口队列。成交过程仍使用论文的指数强度假设。
+日线数据只用于长期价格尺度和波动率参照；分钟数据是当前主回测证据。Tushare 分钟 bar 仍不包含真实 Level2 队列、盘口深度和延迟，因此成交过程使用可解释的 bar 内高低价触达 + 指数衰减成交概率代理。
 
 ### 复现设计
 
@@ -94,7 +97,8 @@ Track C 使用 Tushare ETF 日线数据：
 | Track 0: Paper Monte Carlo | 复现论文表 1-3 与报价路径图 | 可运行 |
 | Track A: hftbacktest | 用真实/合成盘口框架测试 AS 规则 | 保留原工程 |
 | Track B: Hummingbot | 提供实盘/纸面交易框架入口 | 保留原工程 |
-| Track C: Tushare ETF | 用中国 ETF 日线校准 AS 参数并做代理实验 | 本次新增 |
+| Track C1: Tushare ETF daily | 用中国 ETF 日线校准 AS 参数并做代理实验 | 已完成 |
+| Track C2: Tushare ETF minute | 用 Tushare 1 分钟数据做分钟级库存回测代理 | 已完成 |
 
 ### 最新结果
 
@@ -111,15 +115,24 @@ Track C 的默认命令运行 `gamma = 0.1, 1, 10` 三组参数，每组 1000 �
 
 解释：原论文 `gamma=0.1` 搬到低价 ETF 日频尺度时，库存偏斜项较弱，效果不明显；当 `gamma=10` 时，库存控制效果明显，但利润均值略低。这正是 AS 模型的经济含义：做市商通过偏斜报价换取更低库存风险。
 
+分钟级 Tushare 代理进一步提高了复现标准：
+
+| 策略 | 最终 NAV | NAV std | 库存均值 | 库存 std | 平均绝对库存 | 成交笔数 | 平均价差 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 库存偏斜 | 0.1591 | 0.0630 | -0.10 | **1.83** | **1.41** | 111 | 0.0041 |
+| 对称报价 | -0.2909 | 0.4230 | -9.25 | 2.36 | 9.25 | 83 | 0.0041 |
+
 ### 关键图表
 
 <p align="center"><img src="figures/fig8_tushare_inventory_comparison.png" width="760" alt="Tushare ETF inventory comparison"></p>
+
+<p align="center"><img src="figures/fig9_tushare_minute_inventory_path.png" width="760" alt="Tushare minute inventory path"></p>
 
 ### 稳健性与边界
 
 | 边界 | 说明 |
 |---|---|
-| 日频不是高频盘口 | Tushare `fund_daily` 没有订单簿、逐笔成交和队列位置 |
+| 分钟 bar 仍不是 Level2 | Tushare 1 分钟数据没有订单簿、逐笔成交和队列位置 |
 | 成交强度未由真实订单簿估计 | Track C 保留论文的 `A exp(-k delta)` 假设 |
 | 参数有尺度问题 | `gamma` 在不同价格单位、波动单位、时间尺度下不能机械照搬 |
 | Track 0 高 gamma 利润均值敏感 | 本地 300 路径烟测中库存 std 与论文一致，但 `gamma=0.5` 利润均值对仿真细节敏感，应以 1000 路径正式结果和库存风险指标为主 |
@@ -158,6 +171,14 @@ python track_c_tushare_etf/run_tushare_etf.py \
   --end-date 20260630 \
   --sims 1000
 
+# Tushare 1 分钟回测代理
+python track_c_tushare_etf/run_tushare_minute.py \
+  --ts-code 510300.SH \
+  --start-date 20260601 \
+  --end-date 20260605 \
+  --gamma 10 \
+  --spread-scale 0.01
+
 # 单元测试
 python -m pytest
 ```
@@ -170,7 +191,7 @@ python -m pytest
 
 This repository reproduces Marco Avellaneda and Sasha Stoikov's classic market-making paper, **High-frequency trading in a limit order book**. The central mechanism is inventory-aware quoting: a market maker shifts quotes around a reservation price instead of quoting symmetrically around the mid-price.
 
-The new Tushare track calibrates the model scale from the CSI 300 ETF proxy `510300.SH`. Using 1328 daily observations from `2021-01-04` to `2026-06-30`, the ETF-calibrated proxy shows that, at `gamma=10`, inventory-skewed quoting reduces terminal inventory standard deviation to **5.04** versus **9.96** for the symmetric benchmark, with slightly lower average profit.
+The new Tushare track calibrates the model scale from the CSI 300 ETF proxy `510300.SH` and adds a minute-level proxy backtest. Using 964 one-minute bars from `2026-06-01` to `2026-06-04`, inventory-skewed quoting produces 111 fills, inventory standard deviation of **1.83**, and positive final NAV, while the symmetric benchmark produces 83 fills, inventory standard deviation of **2.36**, and a much larger absolute inventory load.
 
 ### Navigation
 
@@ -231,8 +252,11 @@ Track C uses Tushare daily ETF data:
 | Latest close `s0` | 5.019 |
 | Daily price volatility `sigma` | 0.0575 |
 | Annualized realized volatility | 18.20% |
+| Minute window | `2026-06-01 09:30:00` to `2026-06-04 15:00:00` |
+| Minute observations | 964 |
+| Minute price volatility | 0.00346 |
 
-The daily data calibrate only the price and volatility scale. The fill process remains the paper's exponential intensity model.
+The daily data calibrate the long-window scale. The minute bars are the main intraday evidence. They still are not Level2 data, so the execution model is a bar-touch proxy with an exponential fill-probability decay.
 
 ### Reproduction Design
 
@@ -241,7 +265,8 @@ The daily data calibrate only the price and volatility scale. The fill process r
 | Track 0: Paper Monte Carlo | Reproduce the paper tables and quote-path figures | Runnable |
 | Track A: hftbacktest | Test the AS rule inside a market-data backtesting framework | Preserved |
 | Track B: Hummingbot | Provide a paper/live bot implementation path | Preserved |
-| Track C: Tushare ETF | Calibrate the AS proxy from China ETF data | Added here |
+| Track C1: Tushare ETF daily | Calibrate the AS proxy from China ETF daily data | Added here |
+| Track C2: Tushare ETF minute | Run a minute-level intraday proxy backtest | Added here |
 
 ### Latest Results
 
@@ -256,15 +281,24 @@ The daily data calibrate only the price and volatility scale. The fill process r
 
 At the original paper-like `gamma=0.1`, the ETF daily-volatility scale makes the inventory skew small. At `gamma=10`, the inventory-control effect is clear, but average profit is slightly lower. This is the model's intended trade-off.
 
+Minute-level proxy result:
+
+| Strategy | Final NAV | NAV Std | Inventory Mean | Inventory Std | Mean Absolute Inventory | Fills | Avg Spread |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Inventory-skewed | 0.1591 | 0.0630 | -0.10 | **1.83** | **1.41** | 111 | 0.0041 |
+| Symmetric | -0.2909 | 0.4230 | -9.25 | 2.36 | 9.25 | 83 | 0.0041 |
+
 ### Key Figures
 
 <p align="center"><img src="figures/fig8_tushare_inventory_comparison.png" width="760" alt="Tushare ETF inventory comparison"></p>
+
+<p align="center"><img src="figures/fig9_tushare_minute_inventory_path.png" width="760" alt="Tushare minute inventory path"></p>
 
 ### Robustness And Boundaries
 
 | Boundary | Explanation |
 |---|---|
-| Daily data are not a high-frequency order book | Tushare `fund_daily` has no queue position, order book depth, or tick-level fills |
+| Minute bars are not Level2 | Tushare 1-minute bars have no queue position, order book depth, or tick-level fills |
 | Fill intensity is assumed, not estimated | Track C keeps the paper's `A exp(-k delta)` intensity |
 | Parameters are scale-sensitive | `gamma` must be interpreted relative to price unit, volatility unit, and time scale |
 | High-gamma paper reproduction is profit-sensitive | Inventory standard deviation matches the paper more robustly than high-gamma mean profit |
@@ -299,6 +333,13 @@ python track_c_tushare_etf/run_tushare_etf.py \
   --start-date 20210101 \
   --end-date 20260630 \
   --sims 1000
+
+python track_c_tushare_etf/run_tushare_minute.py \
+  --ts-code 510300.SH \
+  --start-date 20260601 \
+  --end-date 20260605 \
+  --gamma 10 \
+  --spread-scale 0.01
 
 python -m pytest
 ```
