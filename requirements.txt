@@ -4,6 +4,8 @@ pandas>=2.0
 matplotlib>=3.8
 numba>=0.60
 scipy>=1.11
+tushare>=1.4
+pytest>=8.0
 
 # Track A: real limit-order-book backtesting engine.
 #   - make_feed.py        : synthetic A-S feed (offline, default)

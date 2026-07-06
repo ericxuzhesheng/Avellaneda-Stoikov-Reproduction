@@ -24,7 +24,7 @@ INVENTORY = 0
 SYMMETRIC = 1
 
 
-@njit(cache=True)
+@njit(cache=False)
 def _simulate_batch(n_sims, n_steps, s0, T, sigma, dt, q0, gamma, k, A, strategy, seed):
     """Run n_sims independent paths; return (profit[], final_q[])."""
     np.random.seed(seed)
@@ -102,7 +102,7 @@ def simulate(params, gamma, strategy, n_sims, seed):
     }
 
 
-@njit(cache=True)
+@njit(cache=False)
 def _simulate_trace(n_steps, s0, T, sigma, dt, q0, gamma, k, A, seed):
     """Single inventory-strategy path; record mid/reservation/bid/ask/inventory."""
     np.random.seed(seed)
@@ -153,7 +153,7 @@ def _simulate_trace(n_steps, s0, T, sigma, dt, q0, gamma, k, A, seed):
     return mid, reservation, bid, ask, inv
 
 
-@njit(cache=True)
+@njit(cache=False)
 def _simulate_stale(n_sims, n_steps, s0, T, sigma, dt, q0, gamma, k, A,
                     strategy, requote_every, seed):
     """Like _simulate_batch but quotes are refreshed only every `requote_every`

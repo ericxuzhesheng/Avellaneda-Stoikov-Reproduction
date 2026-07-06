@@ -1,6 +1,4 @@
-# Avellaneda–Stoikov (2008) Reproduction
-
-### High-frequency trading in a limit order book
+# Avellaneda-Stoikov Market Making Reproduction | 经典库存型做市模型复现
 
 <p align="center">
   <a href="#中文"><img src="https://img.shields.io/badge/语言-中文-E84D3D?style=for-the-badge&labelColor=3B3F47" alt="中文"></a>
@@ -10,255 +8,303 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/hftbacktest-2.4.4-FF6B35?style=for-the-badge" alt="hftbacktest">
-  <img src="https://img.shields.io/badge/Hummingbot-Docker-00BCD4?style=for-the-badge&logo=docker&logoColor=white" alt="Hummingbot">
-  <img src="https://img.shields.io/badge/三条轨道-蒙卡·hft·实盘-4CAF50?style=for-the-badge" alt="三轨道">
-  <img src="https://img.shields.io/badge/License-MIT-9B51E0?style=for-the-badge" alt="MIT License">
+  <img src="https://img.shields.io/badge/Model-Avellaneda--Stoikov-4CAF50?style=for-the-badge" alt="Avellaneda-Stoikov">
+  <img src="https://img.shields.io/badge/Data-Tushare%20ETF%20%2B%20Monte%20Carlo-F2C94C?style=for-the-badge" alt="Tushare ETF">
+  <img src="https://img.shields.io/badge/License-MIT-9B51E0?style=for-the-badge" alt="MIT">
 </p>
 
 ---
 
 ## 中文
 
-### 项目简介
+### 一句话概览
 
-本仓库完整复现经典做市论文：
+本项目复现 Marco Avellaneda 和 Sasha Stoikov 在 *Quantitative Finance* 发表的经典论文 **High-frequency trading in a limit order book**。核心结论是：做市商不应总是围绕中间价对称挂单，而应围绕库存相关的保留价格报价，用少量利润让渡换取显著的库存风险下降。
 
-> **Marco Avellaneda & Sasha Stoikov, "High-frequency trading in a limit order book"**, *Quantitative Finance*, 8(3), 2008.
+在新增的 Tushare 中国 ETF 代理实验中，使用 `510300.SH` 沪深 300 ETF 从 `2021-01-04` 到 `2026-06-30` 的 1328 条日线数据校准价格水平与波动率。当风险厌恶参数 `gamma=10` 时，库存偏斜策略的终端库存标准差为 **5.04**，低于对称报价基准的 **9.96**；利润均值为 **41.53**，略低于对称报价的 **42.08**。
 
-核心结论：**库存偏斜策略**（以库存保留价为报价中心）相比"对称挂中价"基准，以轻微让利为代价，将终端库存标准差与盈亏方差压低约 **3–4 倍**。这一结论在三条独立轨道上均成立。
+### 快速导航
 
----
+| 你想看什么 | 入口 |
+|---|---|
+| 论文和选题理由 | [文献来源](#文献来源) |
+| 模型公式 | [模型定位](#模型定位) |
+| 复现轨道 | [复现设计](#复现设计) |
+| Tushare ETF 结果 | [最新结果](#最新结果) |
+| 如何运行 | [快速开始](#快速开始) |
+| 局限性 | [稳健性与边界](#稳健性与边界) |
 
-### 三条复现轨道
+### 文献来源
 
-| 轨道 | 引擎 | 数据 | 库存 std（库存策略 vs 对称） |
-|------|------|------|------------------------------|
-| **Track 0** | 纯 numpy/numba 蒙特卡洛 | 论文参数（自洽） | **2.93 vs 8.61**（γ=0.1，1000 路径） |
-| **Track A** | hftbacktest 真实撮合引擎 | 真实 Binance SOLUSDT L2（4 窗口） | **1.88 vs 17.52** |
-| **Track B** | Docker Hummingbot 纸面交易 | ETH-USDT 实时行情（虚拟账户） | **0.59 vs 2.27 手** |
+| 条目 | 内容 |
+|---|---|
+| 论文 | Marco Avellaneda and Sasha Stoikov, "High-frequency trading in a limit order book" |
+| 期刊 | *Quantitative Finance*, 8(3), 217-224, 2008 |
+| DOI | https://doi.org/10.1080/14697680701381228 |
+| 选择理由 | 库存型最优做市的经典起点，直接给出保留价格、最优价差和成交强度，适合从论文公式、本地仿真和中国 ETF 代理三个层次复现 |
 
-三轨道一致验证：库存策略的库存波动约为对称基准的 **1/4 ∼ 1/9**。
+这篇论文优先级最高，不是因为它最前沿，而是因为它是后续库存风险、最优报价和高频做市研究的基础模型。新增 Tushare 轨道用于把经典模型放到中国可获得 ETF 数据上做尺度校准。
 
----
+### 研究问题
 
-### 模型核心公式
+> 在不预测短期方向的情况下，做市商如何根据自身库存动态调整买卖报价，降低库存风险，同时保留赚取买卖价差的能力？
 
+对称报价基准始终围绕中间价 `s` 挂买卖单。Avellaneda-Stoikov 策略围绕保留价格 `r(s,q,t)` 报价：当库存为正时，保留价格下移，鼓励卖出并抑制继续买入；当库存为负时，保留价格上移，鼓励买入并抑制继续卖出。
+
+### 模型定位
+
+| 模块 | 作用 |
+|---|---|
+| 保留价格 | `r(s,q,t) = s - q * gamma * sigma^2 * (T-t)`，把库存风险转成报价中心偏移 |
+| 最优总价差 | `(2/gamma) * ln(1 + gamma/k) + gamma * sigma^2 * (T-t)` |
+| 成交强度 | `lambda(delta) = A * exp(-k * delta)`，报价越远，成交概率越低 |
+| 库存策略 | 围绕保留价格报价 |
+| 对称基准 | 围绕中间价报价，价差设定相同 |
+
+### 方法摘要
+
+| 步骤 | 实现 |
+|---|---|
+| 论文复现 | `track0_paper/run_paper.py` 使用论文参数做 Monte Carlo |
+| 中国 ETF 校准 | `track_c_tushare_etf/run_tushare_etf.py` 用 Tushare `fund_daily` 估计 `510300.SH` 日频价格波动 |
+| 基准比较 | 每个参数下同时运行库存偏斜策略和对称报价策略 |
+| 输出 | CSV/JSON 结果表、库存风险对比图、论文图表 |
+| 验证 | `pytest` 检查公式与校准函数，脚本运行生成结果 |
+
+### 数据与市场设定
+
+Track C 使用 Tushare ETF 日线数据：
+
+| 字段 | 数值 |
+|---|---:|
+| 标的 | `510300.SH` 沪深 300 ETF |
+| 起始日期 | `2021-01-04` |
+| 结束日期 | `2026-06-30` |
+| 观测数 | 1328 |
+| 最新收盘价 `s0` | 5.019 |
+| 日频价格波动 `sigma` | 0.0575 |
+| 年化实现波动率 | 18.20% |
+
+这里的日线数据只用于校准价格尺度和波动率，不代表真实盘口队列。成交过程仍使用论文的指数强度假设。
+
+### 复现设计
+
+| 轨道 | 目标 | 状态 |
+|---|---|---|
+| Track 0: Paper Monte Carlo | 复现论文表 1-3 与报价路径图 | 可运行 |
+| Track A: hftbacktest | 用真实/合成盘口框架测试 AS 规则 | 保留原工程 |
+| Track B: Hummingbot | 提供实盘/纸面交易框架入口 | 保留原工程 |
+| Track C: Tushare ETF | 用中国 ETF 日线校准 AS 参数并做代理实验 | 本次新增 |
+
+### 最新结果
+
+Track C 的默认命令运行 `gamma = 0.1, 1, 10` 三组参数，每组 1000 条 Monte Carlo 路径。
+
+| gamma | 策略 | 利润均值 | 利润 std | 终端库存均值 | 终端库存 std |
+|---:|---|---:|---:|---:|---:|
+| 0.1 | 库存偏斜 | 68.54 | 5.49 | 0.34 | 9.04 |
+| 0.1 | 对称报价 | 68.55 | 5.50 | 0.35 | 9.12 |
+| 1.0 | 库存偏斜 | 66.45 | 4.77 | -0.42 | 8.36 |
+| 1.0 | 对称报价 | 66.48 | 4.78 | -0.45 | 9.19 |
+| 10.0 | 库存偏斜 | 41.53 | 2.07 | 0.19 | **5.04** |
+| 10.0 | 对称报价 | 42.08 | 2.12 | 0.65 | 9.96 |
+
+解释：原论文 `gamma=0.1` 搬到低价 ETF 日频尺度时，库存偏斜项较弱，效果不明显；当 `gamma=10` 时，库存控制效果明显，但利润均值略低。这正是 AS 模型的经济含义：做市商通过偏斜报价换取更低库存风险。
+
+### 关键图表
+
+<p align="center"><img src="figures/fig8_tushare_inventory_comparison.png" width="760" alt="Tushare ETF inventory comparison"></p>
+
+### 稳健性与边界
+
+| 边界 | 说明 |
+|---|---|
+| 日频不是高频盘口 | Tushare `fund_daily` 没有订单簿、逐笔成交和队列位置 |
+| 成交强度未由真实订单簿估计 | Track C 保留论文的 `A exp(-k delta)` 假设 |
+| 参数有尺度问题 | `gamma` 在不同价格单位、波动单位、时间尺度下不能机械照搬 |
+| Track 0 高 gamma 利润均值敏感 | 本地 300 路径烟测中库存 std 与论文一致，但 `gamma=0.5` 利润均值对仿真细节敏感，应以 1000 路径正式结果和库存风险指标为主 |
+| 不是交易建议 | 本项目是论文复现和方法论研究，不构成实盘策略建议 |
+
+### 项目结构
+
+```text
+.
+|-- config.py                         # 论文参数
+|-- src/                              # AS 公式、仿真和指标工具
+|-- track0_paper/                     # 论文 Monte Carlo 复现
+|-- track_a_hftbacktest/              # hftbacktest 轨道
+|-- track_b_hummingbot/               # Hummingbot 轨道
+|-- track_c_tushare_etf/              # Tushare ETF 校准轨道
+|-- data/raw/                         # Tushare 原始导出
+|-- data/processed/                   # 校准参数 JSON
+|-- results/                          # CSV/JSON 结果
+|-- figures/                          # 图表
+|-- report/                           # LaTeX 报告
+`-- tests/                            # 单元测试
 ```
-保留价    r(s,q,t) = s − q·γ·σ²·(T−t)                   [式 3.17]
-最优价差  δᵃ+δᵇ   = (2/γ)·ln(1+γ/k) + γ·σ²·(T−t)       [式 3.18]
-成交强度  λ(δ)    = A·exp(−k·δ)                           [式 2.11]
-```
-
-报价挂在保留价 `r` 两侧；`symmetric` 基准改用中价 `s`，其余相同。
-
----
-
-### 目录结构
-
-```
-├── config.py                       # 论文全部参数（单一可信源）
-├── src/
-│   ├── as_model.py                 # 保留价/最优价差/成交强度 闭式公式
-│   ├── simulate.py                 # numba 蒙特卡洛（@njit，秒级完成）
-│   ├── metrics.py                  # 指标聚合 + LaTeX 表格生成
-│   └── plotstyle.py                # 中文绘图风格统一（Microsoft YaHei）
-├── track0_paper/
-│   └── run_paper.py                # 复现论文表 1–3、图 1–4
-├── track_a_hftbacktest/
-│   ├── download_data.py            # 下载真实 Binance L2 → hftbacktest npz
-│   ├── run_hft.py                  # A-S 做市策略（numba hbt 主循环）
-│   └── run_real_windows.py         # 多窗口真实数据聚合
-├── track_b_hummingbot/
-│   ├── as_market_making.py         # Hummingbot v2 StrategyV2Base 实现
-│   ├── parse_hummingbot_logs.py    # sqlite/CSV 成交日志 → 指标 JSON
-│   ├── docker-compose.yml          # 一键启动 Hummingbot 容器
-│   └── RUNBOOK.md                  # 交钥匙运行手册（headless + 交互两路径）
-├── make_figures.py                 # 图 5–7（跨轨道对照）
-├── results/                        # CSV / JSON 结果
-├── figures/                        # PDF + PNG 图
-└── report/
-    ├── report.tex                  # 中文 XeLaTeX 报告（ctex，11 页）
-    └── report.pdf                  # 编译好的 PDF
-```
-
----
 
 ### 快速开始
 
-#### 环境安装
-
 ```bash
 pip install -r requirements.txt
-```
 
-> **依赖**：numpy, pandas, matplotlib, numba, scipy, hftbacktest≥2.4  
-> **Hummingbot**：独立 Docker 运行时，见 `track_b_hummingbot/RUNBOOK.md`
-
-#### Track 0 — 复现论文表 1–3 + 图 1–4（约 30 秒）
-
-```bash
+# 论文 Monte Carlo 复现
 python track0_paper/run_paper.py
-```
 
-产出 `results/table_gamma_*.csv`、`figures/fig1–4_*.png`、`report/tables.tex`。
+# Tushare ETF 校准复现，需要本地环境变量 TUSHARE_TOKEN
+python track_c_tushare_etf/run_tushare_etf.py \
+  --ts-code 510300.SH \
+  --start-date 20210101 \
+  --end-date 20260630 \
+  --sims 1000
 
-#### Track A — hftbacktest 真实 Binance 数据
-
-```bash
-# 下载 1 小时真实行情（约 37 MB）
-python track_a_hftbacktest/download_data.py \
-    --symbol SOLUSDT --date 2024-03-05 --start-hour 0 --end-hour 1
-
-# 运行 A-S 做市回测
-python track_a_hftbacktest/run_real_windows.py \
-    --feeds track_a_hftbacktest/SOLUSDT-2024-03-05_h0-1.npz
-```
-
-#### Track B — Hummingbot Docker 纸面交易
-
-```bash
-cd track_b_hummingbot
-
-# 1) 初始化密码（仅一次）
-docker compose run --rm --no-TTY --entrypoint bash hummingbot -lc \
-  "cd /home/hummingbot && PYTHONPATH=/home/hummingbot \
-   /opt/conda/envs/hummingbot/bin/python data/init_password.py aspass123"
-
-# 2) 跑库存策略（~9 分钟）
-docker compose run --rm --no-TTY --entrypoint bash hummingbot -lc \
-  "cd /home/hummingbot && timeout 540 env CONFIG_PASSWORD=aspass123 \
-   PYTHONPATH=/home/hummingbot \
-   /opt/conda/envs/hummingbot/bin/python bin/hummingbot_quickstart.py \
-   -p aspass123 --v2 as_conf.yml --headless"
-
-# 3) 解析成交日志 → 指标
-cd ..
-python track_b_hummingbot/parse_hummingbot_logs.py \
-    --inventory track_b_hummingbot/hb-files/data/as_conf.sqlite \
-    --symmetric track_b_hummingbot/hb-files/data/as_conf_sym.sqlite
-```
-
-完整步骤见 [`track_b_hummingbot/RUNBOOK.md`](track_b_hummingbot/RUNBOOK.md)。
-
-#### 跨轨道对照图 + 报告
-
-```bash
-python make_figures.py
-cd report && latexmk -xelatex report.tex
-```
-
----
-
-### 复现结果对照
-
-#### Track 0 — 论文表 1（γ = 0.1，1000 路径）
-
-| 策略 | 盈亏均值 | 盈亏 std | 终端库存均值 | 库存 std |
-|------|:--------:|:--------:|:------------:|:--------:|
-| **库存策略** | 64.28 | **5.97** | −0.10 | **2.93** |
-| 对称基准 | 68.91 | 13.55 | −0.23 | 8.61 |
-| 论文原值（库存） | 62.94 | 5.89 | 0.10 | 2.80 |
-| 论文原值（对称） | 67.21 | 13.43 | −0.02 | 8.66 |
-
-#### Track A — 真实 Binance SOLUSDT（4 窗口聚合）
-
-| 策略 | 跨窗口盈亏均值 | 盈亏 std | 库存 std |
-|------|:-------------:|:--------:|:--------:|
-| **库存策略** | −31.7 | ±12.8 | **1.88** |
-| 对称基准 | −12.1 | ±55.8 | 17.52 |
-
-#### Track B — Hummingbot 真实纸面交易（ETH-USDT，各约 9 分钟）
-
-| 策略 | 库存 std（手） | 库存峰值（手） | 成交笔数 |
-|------|:--------------:|:--------------:|:--------:|
-| **库存策略** | **0.59** | 1 | 18 |
-| 对称基准 | 2.27 | 5 | 15 |
-
----
-
-### 诚实局限
-
-- **Track 0** 与原文高度一致（γ=0.5 最高风险厌恶时盈亏被偏斜压低，属预期行为）。
-- **Track A/B** 定量以 Track 0 为准；框架轨道的价值在于验证"库存控制"这一**相对结论**在真实撮合引擎与实际部署节奏下依然成立。
-- 真实行情含漂移与自相关（A-S 假设无漂移）；Hummingbot 按秒级刷新而非 tick 级。
-- **Binance 公共归档仅提供 BBO**（盘口最优一档），无完整深度队列——Track A 的队列模型为近似。
-
----
-
-### 参考文献
-
-```bibtex
-@article{avellaneda2008high,
-  title   = {High-frequency trading in a limit order book},
-  author  = {Avellaneda, Marco and Stoikov, Sasha},
-  journal = {Quantitative Finance},
-  volume  = {8},
-  number  = {3},
-  pages   = {217--224},
-  year    = {2008}
-}
+# 单元测试
+python -m pytest
 ```
 
 ---
 
 ## English
 
-### Overview
+### At A Glance
 
-A three-track reproduction of the classical market-making paper by Avellaneda & Stoikov (2008), using **pure Monte Carlo**, **hftbacktest** (real exchange microstructure), and **Hummingbot** (live Docker paper-trade). All three tracks confirm the paper's core finding: inventory-skewed quotes cut inventory variance by **3–4×** versus a symmetric benchmark.
+This repository reproduces Marco Avellaneda and Sasha Stoikov's classic market-making paper, **High-frequency trading in a limit order book**. The central mechanism is inventory-aware quoting: a market maker shifts quotes around a reservation price instead of quoting symmetrically around the mid-price.
 
----
+The new Tushare track calibrates the model scale from the CSI 300 ETF proxy `510300.SH`. Using 1328 daily observations from `2021-01-04` to `2026-06-30`, the ETF-calibrated proxy shows that, at `gamma=10`, inventory-skewed quoting reduces terminal inventory standard deviation to **5.04** versus **9.96** for the symmetric benchmark, with slightly lower average profit.
 
-### Three Tracks
+### Navigation
 
-| Track | Engine | Data | Inventory std (inventory vs symmetric) |
-|-------|--------|------|----------------------------------------|
-| **Track 0** | numpy/numba Monte Carlo | Paper parameters | **2.93 vs 8.61** (γ=0.1, 1 000 paths) |
-| **Track A** | hftbacktest real matching | Real Binance SOLUSDT L2 (4 windows) | **1.88 vs 17.52** |
-| **Track B** | Docker Hummingbot paper-trade | ETH-USDT live quotes (virtual account) | **0.59 vs 2.27 lots** |
+| Looking for | Section |
+|---|---|
+| Paper source | [Source](#source) |
+| Model equations | [Model Positioning](#model-positioning) |
+| Reproduction tracks | [Reproduction Design](#reproduction-design) |
+| Tushare ETF results | [Latest Results](#latest-results) |
+| Run commands | [Quick Start](#quick-start) |
+| Limitations | [Robustness And Boundaries](#robustness-and-boundaries) |
 
----
+### Source
 
-### Core Equations
+| Item | Detail |
+|---|---|
+| Paper | Marco Avellaneda and Sasha Stoikov, "High-frequency trading in a limit order book" |
+| Journal | *Quantitative Finance*, 8(3), 217-224, 2008 |
+| DOI | https://doi.org/10.1080/14697680701381228 |
+| Why this paper | It is the canonical starting point for inventory-based optimal market making and gives directly reproducible formulas for reservation price, spread, and fill intensity |
 
+### Research Question
+
+> How should a market maker quote bid and ask prices when it wants to earn spread while controlling inventory risk?
+
+The symmetric benchmark quotes around the mid-price. The Avellaneda-Stoikov strategy quotes around a reservation price that falls when inventory is long and rises when inventory is short.
+
+### Model Positioning
+
+| Component | Role |
+|---|---|
+| Reservation price | `r(s,q,t) = s - q * gamma * sigma^2 * (T-t)` |
+| Optimal spread | `(2/gamma) * ln(1 + gamma/k) + gamma * sigma^2 * (T-t)` |
+| Fill intensity | `lambda(delta) = A * exp(-k * delta)` |
+| Inventory strategy | Center quotes on the reservation price |
+| Symmetric benchmark | Center the same spread on the mid-price |
+
+### Method Summary
+
+| Step | Implementation |
+|---|---|
+| Paper reproduction | `track0_paper/run_paper.py` runs Monte Carlo with the paper's parameters |
+| China ETF calibration | `track_c_tushare_etf/run_tushare_etf.py` estimates price scale and volatility from Tushare `fund_daily` |
+| Benchmarking | Each setting compares inventory-skewed quoting against symmetric quoting |
+| Outputs | CSV/JSON tables and figures |
+| Validation | Unit tests plus runnable reproduction scripts |
+
+### Data And Market Setup
+
+Track C uses Tushare daily ETF data:
+
+| Field | Value |
+|---|---:|
+| Asset | `510300.SH` CSI 300 ETF |
+| Start date | `2021-01-04` |
+| End date | `2026-06-30` |
+| Observations | 1328 |
+| Latest close `s0` | 5.019 |
+| Daily price volatility `sigma` | 0.0575 |
+| Annualized realized volatility | 18.20% |
+
+The daily data calibrate only the price and volatility scale. The fill process remains the paper's exponential intensity model.
+
+### Reproduction Design
+
+| Track | Purpose | Status |
+|---|---|---|
+| Track 0: Paper Monte Carlo | Reproduce the paper tables and quote-path figures | Runnable |
+| Track A: hftbacktest | Test the AS rule inside a market-data backtesting framework | Preserved |
+| Track B: Hummingbot | Provide a paper/live bot implementation path | Preserved |
+| Track C: Tushare ETF | Calibrate the AS proxy from China ETF data | Added here |
+
+### Latest Results
+
+| gamma | Strategy | Profit Mean | Profit Std | Final Inventory Mean | Final Inventory Std |
+|---:|---|---:|---:|---:|---:|
+| 0.1 | Inventory-skewed | 68.54 | 5.49 | 0.34 | 9.04 |
+| 0.1 | Symmetric | 68.55 | 5.50 | 0.35 | 9.12 |
+| 1.0 | Inventory-skewed | 66.45 | 4.77 | -0.42 | 8.36 |
+| 1.0 | Symmetric | 66.48 | 4.78 | -0.45 | 9.19 |
+| 10.0 | Inventory-skewed | 41.53 | 2.07 | 0.19 | **5.04** |
+| 10.0 | Symmetric | 42.08 | 2.12 | 0.65 | 9.96 |
+
+At the original paper-like `gamma=0.1`, the ETF daily-volatility scale makes the inventory skew small. At `gamma=10`, the inventory-control effect is clear, but average profit is slightly lower. This is the model's intended trade-off.
+
+### Key Figures
+
+<p align="center"><img src="figures/fig8_tushare_inventory_comparison.png" width="760" alt="Tushare ETF inventory comparison"></p>
+
+### Robustness And Boundaries
+
+| Boundary | Explanation |
+|---|---|
+| Daily data are not a high-frequency order book | Tushare `fund_daily` has no queue position, order book depth, or tick-level fills |
+| Fill intensity is assumed, not estimated | Track C keeps the paper's `A exp(-k delta)` intensity |
+| Parameters are scale-sensitive | `gamma` must be interpreted relative to price unit, volatility unit, and time scale |
+| High-gamma paper reproduction is profit-sensitive | Inventory standard deviation matches the paper more robustly than high-gamma mean profit |
+| Not trading advice | This is a research reproduction, not a live trading recommendation |
+
+### Repository Structure
+
+```text
+.
+|-- config.py
+|-- src/
+|-- track0_paper/
+|-- track_a_hftbacktest/
+|-- track_b_hummingbot/
+|-- track_c_tushare_etf/
+|-- data/
+|-- results/
+|-- figures/
+|-- report/
+`-- tests/
 ```
-Reservation price  r(s,q,t) = s − q·γ·σ²·(T−t)              [Eq. 3.17]
-Optimal spread     δᵃ+δᵇ   = (2/γ)·ln(1+γ/k) + γ·σ²·(T−t)  [Eq. 3.18]
-Fill intensity     λ(δ)    = A·exp(−k·δ)                      [Eq. 2.11]
-```
-
----
 
 ### Quick Start
 
 ```bash
 pip install -r requirements.txt
 
-# Track 0 — reproduce Tables 1–3, Figures 1–4
 python track0_paper/run_paper.py
 
-# Track A — real Binance data
-python track_a_hftbacktest/download_data.py --symbol SOLUSDT --date 2024-03-05 --start-hour 0 --end-hour 1
-python track_a_hftbacktest/run_real_windows.py --feeds track_a_hftbacktest/SOLUSDT-2024-03-05_h0-1.npz
+python track_c_tushare_etf/run_tushare_etf.py \
+  --ts-code 510300.SH \
+  --start-date 20210101 \
+  --end-date 20260630 \
+  --sims 1000
 
-# Track B — see track_b_hummingbot/RUNBOOK.md for the full Docker walkthrough
-
-# Cross-track figures + LaTeX report
-python make_figures.py
-cd report && latexmk -xelatex report.tex
+python -m pytest
 ```
 
 ---
 
-### Honest Limitations
+## License
 
-- Track A uses BBO-only Binance public archive (no full depth); queue model is approximate.
-- Track B runs at second-level refresh, not tick-level. Quantitative comparisons should be anchored to Track 0.
-- Real quotes contain drift and autocorrelation that A-S's arithmetic-Brownian assumption ignores.
-
----
-
-### License
-
-This project is licensed under the **MIT License** — see [`LICENSE`](LICENSE) for details.
+MIT License.

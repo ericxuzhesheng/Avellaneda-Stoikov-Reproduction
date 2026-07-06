@@ -1,0 +1,72 @@
+{
+  "calibration": {
+    "ts_code": "510300.SH",
+    "start_date": "2021-01-04",
+    "end_date": "2026-06-30",
+    "observations": 1328,
+    "s0": 5.019,
+    "sigma_daily_price": 0.057539074352771745,
+    "realized_vol_annual": 0.18198933820237753,
+    "mean_daily_amount": 3580721.907634036,
+    "mean_daily_volume": 8663892.510557229
+  },
+  "simulation": {
+    "gamma_values": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "sims": 1000,
+    "seed": 20770908,
+    "rows": [
+      {
+        "strategy": "inventory",
+        "gamma": 0.1,
+        "profit_mean": 68.54145830876023,
+        "profit_std": 5.493531749301827,
+        "final_q_mean": 0.337,
+        "final_q_std": 9.044635481875432
+      },
+      {
+        "strategy": "symmetric",
+        "gamma": 0.1,
+        "profit_mean": 68.54568894159839,
+        "profit_std": 5.495347759391319,
+        "final_q_mean": 0.35,
+        "final_q_std": 9.11775739971184
+      },
+      {
+        "strategy": "inventory",
+        "gamma": 1.0,
+        "profit_mean": 66.44826199914628,
+        "profit_std": 4.771352820596321,
+        "final_q_mean": -0.424,
+        "final_q_std": 8.358841067995012
+      },
+      {
+        "strategy": "symmetric",
+        "gamma": 1.0,
+        "profit_mean": 66.48269264361771,
+        "profit_std": 4.782685293096524,
+        "final_q_mean": -0.445,
+        "final_q_std": 9.188415260533233
+      },
+      {
+        "strategy": "inventory",
+        "gamma": 10.0,
+        "profit_mean": 41.53348211909366,
+        "profit_std": 2.0695152671368158,
+        "final_q_mean": 0.194,
+        "final_q_std": 5.035708887535101
+      },
+      {
+        "strategy": "symmetric",
+        "gamma": 10.0,
+        "profit_mean": 42.07614389454424,
+        "profit_std": 2.124346747392952,
+        "final_q_mean": 0.649,
+        "final_q_std": 9.964225960906345
+      }
+    ]
+  }
+}

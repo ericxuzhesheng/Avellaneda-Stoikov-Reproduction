@@ -1,0 +1,11 @@
+{
+  "ts_code": "510300.SH",
+  "start_date": "2021-01-04",
+  "end_date": "2026-06-30",
+  "observations": 1328,
+  "s0": 5.019,
+  "sigma_daily_price": 0.057539074352771745,
+  "realized_vol_annual": 0.18198933820237753,
+  "mean_daily_amount": 3580721.907634036,
+  "mean_daily_volume": 8663892.510557229
+}
