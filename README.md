@@ -21,7 +21,7 @@
 
 本项目复现 Marco Avellaneda 和 Sasha Stoikov 在 *Quantitative Finance* 发表的经典论文 **High-frequency trading in a limit order book**。核心结论是：做市商不应总是围绕中间价对称挂单，而应围绕库存相关的保留价格报价，用少量利润让渡换取显著的库存风险下降。
 
-在新增的 Tushare 中国 ETF 代理实验中，项目先用 `510300.SH` 沪深 300 ETF 日线校准长期尺度，再用 `2026-06-01` 至 `2026-06-04` 的 964 条 1 分钟数据做分钟级回测代理。分钟级结果显示：库存偏斜策略成交 **111** 笔，库存标准差 **1.83**，对称报价基准成交 **83** 笔，库存标准差 **2.36**，且对称报价的平均绝对库存显著更高。
+在新增的 Tushare 中国 ETF 代理实验中，项目先用 `510300.SH` 沪深 300 ETF 日线校准长期尺度，再用 `2023-01-03` 至 `2026-06-29` 的 **196,415** 条 1 分钟数据做 3 年以上分钟级回测代理。分钟级结果显示：库存偏斜策略成交 **12,652** 笔，库存标准差 **2.58**，对称报价基准成交 **9,901** 笔，库存标准差 **11.82**，且对称报价的平均绝对库存显著更高。
 
 ### 快速导航
 
@@ -84,9 +84,9 @@ Track C 使用 Tushare ETF 日线数据：
 | 最新收盘价 `s0` | 5.019 |
 | 日频价格波动 `sigma` | 0.0575 |
 | 年化实现波动率 | 18.20% |
-| 分钟级窗口 | `2026-06-01 09:30:00` 至 `2026-06-04 15:00:00` |
-| 分钟级观测数 | 964 |
-| 分钟级价格波动 | 0.00346 |
+| 分钟级窗口 | `2023-01-03 09:30:00` 至 `2026-06-29 15:00:00` |
+| 分钟级观测数 | 196,415 |
+| 分钟级价格波动 | 0.00328 |
 
 日线数据只用于长期价格尺度和波动率参照；分钟数据是当前主回测证据。Tushare 分钟 bar 仍不包含真实 Level2 队列、盘口深度和延迟，因此成交过程使用可解释的 bar 内高低价触达 + 指数衰减成交概率代理。
 
@@ -119,8 +119,8 @@ Track C 的默认命令运行 `gamma = 0.1, 1, 10` 三组参数，每组 1000 �
 
 | 策略 | 最终 NAV | NAV std | 库存均值 | 库存 std | 平均绝对库存 | 成交笔数 | 平均价差 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 库存偏斜 | 0.1591 | 0.0630 | -0.10 | **1.83** | **1.41** | 111 | 0.0041 |
-| 对称报价 | -0.2909 | 0.4230 | -9.25 | 2.36 | 9.25 | 83 | 0.0041 |
+| 库存偏斜 | -4.2001 | 1.3576 | 0.19 | **2.58** | **1.53** | 12,652 | 0.0041 |
+| 对称报价 | -16.2738 | 10.1202 | -0.14 | 11.82 | 10.04 | 9,901 | 0.0041 |
 
 ### 关键图表
 
@@ -174,8 +174,8 @@ python track_c_tushare_etf/run_tushare_etf.py \
 # Tushare 1 分钟回测代理
 python track_c_tushare_etf/run_tushare_minute.py \
   --ts-code 510300.SH \
-  --start-date 20260601 \
-  --end-date 20260605 \
+  --start-date 20230101 \
+  --end-date 20260630 \
   --gamma 10 \
   --spread-scale 0.01
 
@@ -191,7 +191,7 @@ python -m pytest
 
 This repository reproduces Marco Avellaneda and Sasha Stoikov's classic market-making paper, **High-frequency trading in a limit order book**. The central mechanism is inventory-aware quoting: a market maker shifts quotes around a reservation price instead of quoting symmetrically around the mid-price.
 
-The new Tushare track calibrates the model scale from the CSI 300 ETF proxy `510300.SH` and adds a minute-level proxy backtest. Using 964 one-minute bars from `2026-06-01` to `2026-06-04`, inventory-skewed quoting produces 111 fills, inventory standard deviation of **1.83**, and positive final NAV, while the symmetric benchmark produces 83 fills, inventory standard deviation of **2.36**, and a much larger absolute inventory load.
+The new Tushare track calibrates the model scale from the CSI 300 ETF proxy `510300.SH` and adds a minute-level proxy backtest. Using **196,415** one-minute bars from `2023-01-03` to `2026-06-29`, inventory-skewed quoting produces 12,652 fills and inventory standard deviation of **2.58**, while the symmetric benchmark produces 9,901 fills, inventory standard deviation of **11.82**, and a much larger absolute inventory load.
 
 ### Navigation
 
@@ -252,9 +252,9 @@ Track C uses Tushare daily ETF data:
 | Latest close `s0` | 5.019 |
 | Daily price volatility `sigma` | 0.0575 |
 | Annualized realized volatility | 18.20% |
-| Minute window | `2026-06-01 09:30:00` to `2026-06-04 15:00:00` |
-| Minute observations | 964 |
-| Minute price volatility | 0.00346 |
+| Minute window | `2023-01-03 09:30:00` to `2026-06-29 15:00:00` |
+| Minute observations | 196,415 |
+| Minute price volatility | 0.00328 |
 
 The daily data calibrate the long-window scale. The minute bars are the main intraday evidence. They still are not Level2 data, so the execution model is a bar-touch proxy with an exponential fill-probability decay.
 
@@ -285,8 +285,8 @@ Minute-level proxy result:
 
 | Strategy | Final NAV | NAV Std | Inventory Mean | Inventory Std | Mean Absolute Inventory | Fills | Avg Spread |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Inventory-skewed | 0.1591 | 0.0630 | -0.10 | **1.83** | **1.41** | 111 | 0.0041 |
-| Symmetric | -0.2909 | 0.4230 | -9.25 | 2.36 | 9.25 | 83 | 0.0041 |
+| Inventory-skewed | -4.2001 | 1.3576 | 0.19 | **2.58** | **1.53** | 12,652 | 0.0041 |
+| Symmetric | -16.2738 | 10.1202 | -0.14 | 11.82 | 10.04 | 9,901 | 0.0041 |
 
 ### Key Figures
 
@@ -336,8 +336,8 @@ python track_c_tushare_etf/run_tushare_etf.py \
 
 python track_c_tushare_etf/run_tushare_minute.py \
   --ts-code 510300.SH \
-  --start-date 20260601 \
-  --end-date 20260605 \
+  --start-date 20230101 \
+  --end-date 20260630 \
   --gamma 10 \
   --spread-scale 0.01
 

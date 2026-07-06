@@ -22,12 +22,12 @@ Outputs:
 Minute-level proxy:
 
 ```powershell
-python track_c_tushare_etf/run_tushare_minute.py --ts-code 510300.SH --start-date 20260601 --end-date 20260605 --gamma 10 --spread-scale 0.01
+python track_c_tushare_etf/run_tushare_minute.py --ts-code 510300.SH --start-date 20230101 --end-date 20260630 --gamma 10 --spread-scale 0.01
 ```
 
 Additional outputs:
 
-- `data/raw/510300_SH_1min_20260601_20260605.csv`
+- `data/raw/510300_SH_1min_20230101_20260630.csv`
 - `results/tushare_minute_summary.csv`
 - `results/tushare_minute_summary.json`
 - `results/tushare_minute_inventory_path.csv`
