@@ -1,0 +1,35 @@
+{
+  "framework": "hftbacktest 2.4.x",
+  "engine_features": [
+    "order latency",
+    "risk-adverse queue model",
+    "post-only limit orders",
+    "maker/taker fees"
+  ],
+  "feed": {
+    "type": "synthetic_l2",
+    "path": "2026-07-avellaneda-stoikov-market-making\\track_a_hftbacktest\\feed_synth.npz",
+    "duration_seconds": 60,
+    "boundary": "Framework-valid matching test; not historical 510300 Level2 replay."
+  },
+  "strategies": {
+    "inventory": {
+      "final_pnl": 3.4247067999990803,
+      "equity_std": 1.5846462420232286,
+      "position_mean": -0.060050041701417846,
+      "position_std": 2.137023488091586,
+      "position_absmax": 7.0,
+      "n_trades": 1008,
+      "hedge_urgency_events": 0
+    },
+    "symmetric": {
+      "final_pnl": 23.37667879999973,
+      "equity_std": 9.409140901901905,
+      "position_mean": -0.38448707256046705,
+      "position_std": 10.706009609144012,
+      "position_absmax": 25.0,
+      "n_trades": 1044,
+      "hedge_urgency_events": 0
+    }
+  }
+}

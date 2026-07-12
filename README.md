@@ -349,3 +349,10 @@ python -m pytest
 ## License
 
 MIT License.
+
+## hftbacktest Framework Run (2026-07-12)
+
+Run `python track_a_hftbacktest/run_suite_backtest.py`. The comparison uses
+`hftbacktest 2.4.x` for latency, risk-adverse queueing, post-only orders,
+matching, and fees, and writes to `results/hftbacktest/`. Its supplied feed is
+reproducible synthetic L2, not historical 510300.SH Level2.
