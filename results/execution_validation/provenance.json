@@ -1,0 +1,26 @@
+{
+  "calibration_start": "2023-01-03 09:30:00",
+  "calibration_end": "2023-02-07 15:00:00",
+  "evaluation_start": "2023-02-08 00:00:00",
+  "sigma_price_per_minute": 0.0019523589629592347,
+  "calibration_days": 20,
+  "input": "510300_SH_1min_20230101_20260630.csv",
+  "evaluation_end": "2026-06-29 15:00:00",
+  "evaluation_rows": 191595,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "tick_assumption": 0.001,
+  "unit": "one share per fill, CNY P&L",
+  "level2_available": false,
+  "gamma": 10.0,
+  "k": 1.5,
+  "spread_scale": 0.01,
+  "inventory_limit": 20,
+  "ambiguous_bars": "skip both orders",
+  "terminal_liquidation": "one adverse tick plus fee",
+  "data_refresh": false,
+  "historical_results": "Legacy whole-sample calibration results retained; not directly comparable to this later evaluation sample."
+}

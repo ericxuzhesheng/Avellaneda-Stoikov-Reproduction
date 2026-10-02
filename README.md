@@ -1,5 +1,19 @@
 # Avellaneda-Stoikov Market Making Reproduction | 经典库存型做市模型复现
 
+## 2026-10-02：冻结校准与执行敏感性补充
+
+[完整实验](results/execution_validation/report.md)及[论文 PDF](report/report.pdf)新增中国 ETF 主样本验证。使用现有 `510300.SH` 分钟数据：前 20 个交易日（2023-01-03 至 02-07）估计并冻结波动率，后续 191,595 行（2023-02-08 至 2026-06-29）用于检验。本轮未更新行情。
+
+两策略共用随机数，运行 3 个种子 × 2 种成交概率 × 触及/穿透一跳 × 0/3/10 bp 每边费用，共 72 个结果。跨午休、隔夜、缺分钟不成交；双边同时触及的分钟跳过；期末扣不利一跳及费用清仓。每次成交为一份的人民币绝对盈亏，不是账户收益率。
+
+在 3 bp、0.25 成交概率、触及条件下，库存策略三种子平均盈亏为 -1.51 元，对称策略为 -8.32 元，库存标准差分别为 1.65 和 7.91。全部设定的平均盈亏均为负，包括零费率情景；风险降低不足以支持盈利结论。分钟 OHLC 不能恢复实际队列、盘口、延迟、最小交易单位或可卖库存，合成 hftbacktest 和历史加密货币实验仍是独立框架演示。
+
+```bash
+python track_c_tushare_etf/execution_validation.py
+```
+
+English: a separate, frozen-calibration minute proxy now uses paired random draws and explicit fill, fee, inventory and liquidation scenarios. All tested seed-average P&Ls are negative. Earlier C2 tables below retain their whole-sample calibration and are historical demonstrations; they are not directly comparable to this later evaluation sample.
+
 <p align="center">
   <a href="#中文"><img src="https://img.shields.io/badge/语言-中文-E84D3D?style=for-the-badge&labelColor=3B3F47" alt="中文"></a>
   &nbsp;
@@ -21,7 +35,7 @@
 
 本项目复现 Marco Avellaneda 和 Sasha Stoikov 在 *Quantitative Finance* 发表的经典论文 **High-frequency trading in a limit order book**。核心结论是：做市商不应总是围绕中间价对称挂单，而应围绕库存相关的保留价格报价，用少量利润让渡换取显著的库存风险下降。
 
-在新增的 Tushare 中国 ETF 代理实验中，项目先用 `510300.SH` 沪深 300 ETF 日线校准长期尺度，再用 `2023-01-03` 至 `2026-06-29` 的 **196,415** 条 1 分钟数据做 3 年以上分钟级回测代理。分钟级结果显示：库存偏斜策略成交 **12,652** 笔，库存标准差 **2.58**，对称报价基准成交 **9,901** 笔，库存标准差 **11.82**，且对称报价的平均绝对库存显著更高。
+历史 Tushare 中国 ETF 代理实验先用 `510300.SH` 日线校准长期尺度，再用 `2023-01-03` 至 `2026-06-29` 的 **196,415** 条 1 分钟数据做回测代理。原 C2 全样本校准结果为：库存策略成交 **12,652** 笔、库存标准差 **2.58**，对称策略成交 **9,901** 笔、库存标准差 **11.82**。这些是旧口径演示值；冻结校准、费用与保守成交条件下的新验证见本文开头。
 
 ### 快速导航
 
