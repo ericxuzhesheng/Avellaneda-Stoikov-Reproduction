@@ -1,0 +1,640 @@
+{
+  "feed": {
+    "path": "track_a_hftbacktest/ETHUSDT-tardis-2024-05-01_h0-1.npz",
+    "meta": {
+      "exchange": "binance-futures",
+      "symbol": "ETHUSDT",
+      "date": "2024-05-01",
+      "start_hour": 0.0,
+      "end_hour": 1.0,
+      "duration_seconds": 3599.845,
+      "n_events": 5770653,
+      "n_trades": 180333,
+      "n_depth_events": 5299665,
+      "tick_size": 0.01,
+      "lot_size": 0.001,
+      "price_min": 282.56,
+      "price_max": 30602.0,
+      "feed_type": "full_l2",
+      "source": "tardis.dev binance-futures (trades + incremental_book_L2, full multi-level L2)"
+    },
+    "tick_size": 0.01,
+    "lot_size": 0.001,
+    "order_qty": 0.1
+  },
+  "calibration": {
+    "duration_seconds": 3599.0,
+    "n_trades": 180323,
+    "sigma_ticks_per_sqrt_s": 35.11268883432611,
+    "sigma_price_per_sqrt_s": 0.35112688834326106,
+    "A_per_s": 0.8632227399161854,
+    "k_per_tick": 0.03116505707318518,
+    "k_per_price": 3.116505707318518,
+    "fit_r2": 0.9460889924477262,
+    "mean_spread_ticks": 1.810780772436788,
+    "median_spread_ticks": 1.0
+  },
+  "config": {
+    "gamma": 0.05,
+    "xi": 0.05,
+    "max_pos_lots": 20.0,
+    "requote_ms": 100.0,
+    "latency_ms": 10.0,
+    "baseline_maker_fee_bps": -0.5,
+    "baseline_queue_model": "prob_queue"
+  },
+  "ablation": {
+    "symmetric": {
+      "variant": "symmetric",
+      "queue_model": "prob_queue",
+      "maker_fee_bps": -0.5,
+      "latency_ms": 10.0,
+      "final_pnl": -7.069379349993918,
+      "equity_std": 8.364234233117623,
+      "max_drawdown": -38.9859845999955,
+      "position_std_lots": 7.960195296267725,
+      "position_absmax_lots": 20.000000000000004,
+      "n_trades_engine": 186,
+      "n_fills_logged": 186,
+      "n_submitted": 10212,
+      "n_canceled": 10031,
+      "fill_rate": 0.018213866039952998,
+      "order_to_trade_ratio": 54.903225806451616,
+      "cancel_to_submit_ratio": 0.9822757540148844,
+      "avg_calibrated_sigma_ticks": 34.715257570958755,
+      "avg_calibrated_A": 1.0554528334691726,
+      "avg_calibrated_k_ticks": 0.02723989244137286,
+      "attribution": {
+        "n_fills": 186,
+        "notional_traded": 55872.413,
+        "gross_trading_pnl": -9.862999999999738,
+        "spread_capture": 9.21800000000003,
+        "inventory_mtm": -19.080999999999772,
+        "residual_inventory_mtm": -9.07499999999987,
+        "total_fee": -2.79362065,
+        "net_pnl": -7.069379349999739,
+        "accounting_error": 3.552713678800501e-15,
+        "spread_capture_bps": 1.6498303017627018,
+        "inventory_mtm_bps": -3.4151021900557206,
+        "fee_bps": -0.5,
+        "net_pnl_bps": -1.2652718882930185,
+        "markouts": {
+          "1s": {
+            "markout_pnl": -12.156000000000494,
+            "markout_bps": -2.175671202888713,
+            "adverse_selection_cost": 12.156000000000494,
+            "realized_spread_pnl": -2.9380000000004642,
+            "realized_spread_bps": -0.5258409011260109
+          },
+          "5s": {
+            "markout_pnl": -12.60000000000009,
+            "markout_bps": -2.2551379694304754,
+            "adverse_selection_cost": 12.60000000000009,
+            "realized_spread_pnl": -3.38200000000006,
+            "realized_spread_bps": -0.6053076676677738
+          },
+          "30s": {
+            "markout_pnl": -10.005999999999903,
+            "markout_bps": -1.7908659144540442,
+            "adverse_selection_cost": 10.005999999999903,
+            "realized_spread_pnl": -0.7879999999998724,
+            "realized_spread_bps": -0.1410356126913424
+          }
+        }
+      }
+    },
+    "as_naive": {
+      "variant": "as_naive",
+      "queue_model": "prob_queue",
+      "maker_fee_bps": -0.5,
+      "latency_ms": 10.0,
+      "final_pnl": -23.28292069999962,
+      "equity_std": 7.949819802289021,
+      "max_drawdown": -24.099074149999463,
+      "position_std_lots": 1.7002273401091585,
+      "position_absmax_lots": 8.999999999999998,
+      "n_trades_engine": 2266,
+      "n_fills_logged": 2266,
+      "n_submitted": 11802,
+      "n_canceled": 9306,
+      "fill_rate": 0.19200135570242333,
+      "order_to_trade_ratio": 5.208296557811121,
+      "cancel_to_submit_ratio": 0.7885104219623793,
+      "avg_calibrated_sigma_ticks": 35.11268883432611,
+      "avg_calibrated_A": 0.8632227399161854,
+      "avg_calibrated_k_ticks": 0.03116505707318518,
+      "attribution": {
+        "n_fills": 2266,
+        "notional_traded": 680581.586,
+        "gross_trading_pnl": -57.31200000000021,
+        "spread_capture": 39.13699999999894,
+        "inventory_mtm": -96.44899999999916,
+        "residual_inventory_mtm": -2.8444999999990443,
+        "total_fee": -34.02907930000001,
+        "net_pnl": -23.282920700000204,
+        "accounting_error": 7.105427357601002e-15,
+        "spread_capture_bps": 0.5750522906448272,
+        "inventory_mtm_bps": -1.4171555913944336,
+        "fee_bps": -0.5000000000000001,
+        "net_pnl_bps": -0.3421033007496063,
+        "markouts": {
+          "1s": {
+            "markout_pnl": -92.22899999999899,
+            "markout_bps": -1.35514979977726,
+            "adverse_selection_cost": 92.22899999999899,
+            "realized_spread_pnl": -53.09200000000005,
+            "realized_spread_bps": -0.7800975091324327
+          },
+          "5s": {
+            "markout_pnl": -99.495500000001,
+            "markout_bps": -1.4619187772147717,
+            "adverse_selection_cost": 99.495500000001,
+            "realized_spread_pnl": -60.35850000000206,
+            "realized_spread_bps": -0.8868664865699446
+          },
+          "30s": {
+            "markout_pnl": -93.60450000000012,
+            "markout_bps": -1.3753604553150534,
+            "adverse_selection_cost": 93.60450000000012,
+            "realized_spread_pnl": -54.46750000000117,
+            "realized_spread_bps": -0.8003081646702263
+          }
+        }
+      }
+    },
+    "glft_calibrated": {
+      "variant": "glft_calibrated",
+      "queue_model": "prob_queue",
+      "maker_fee_bps": -0.5,
+      "latency_ms": 10.0,
+      "final_pnl": -2.6259441500002216,
+      "equity_std": 0.7052635788457103,
+      "max_drawdown": -2.7380040000002057,
+      "position_std_lots": 0.2695807313299232,
+      "position_absmax_lots": 2.0,
+      "n_trades_engine": 344,
+      "n_fills_logged": 344,
+      "n_submitted": 11545,
+      "n_canceled": 11192,
+      "fill_rate": 0.029796448679081853,
+      "order_to_trade_ratio": 33.56104651162791,
+      "cancel_to_submit_ratio": 0.9694239930705933,
+      "avg_calibrated_sigma_ticks": 34.715257570958755,
+      "avg_calibrated_A": 1.0554528334691726,
+      "avg_calibrated_k_ticks": 0.02723989244137286,
+      "attribution": {
+        "n_fills": 344,
+        "notional_traded": 103301.117,
+        "gross_trading_pnl": -7.791000000000257,
+        "spread_capture": 9.037499999999728,
+        "inventory_mtm": -16.828499999999984,
+        "residual_inventory_mtm": 1.4619999999999003,
+        "total_fee": -5.16505585,
+        "net_pnl": -2.625944150000257,
+        "accounting_error": 8.881784197001252e-16,
+        "spread_capture_bps": 0.8748695331145091,
+        "inventory_mtm_bps": -1.629072413611944,
+        "fee_bps": -0.49999999999999994,
+        "net_pnl_bps": -0.25420288049743517,
+        "markouts": {
+          "1s": {
+            "markout_pnl": -16.149500000000536,
+            "markout_bps": -1.5633422434338764,
+            "adverse_selection_cost": 16.149500000000536,
+            "realized_spread_pnl": -7.112000000000808,
+            "realized_spread_bps": -0.6884727103193674
+          },
+          "5s": {
+            "markout_pnl": -17.665500000000385,
+            "markout_bps": -1.7100976749361174,
+            "adverse_selection_cost": 17.665500000000385,
+            "realized_spread_pnl": -8.628000000000657,
+            "realized_spread_bps": -0.8352281418216084
+          },
+          "30s": {
+            "markout_pnl": -18.290499999999884,
+            "markout_bps": -1.7706004088997298,
+            "adverse_selection_cost": 18.290499999999884,
+            "realized_spread_pnl": -9.253000000000156,
+            "realized_spread_bps": -0.8957308757852208
+          }
+        }
+      }
+    },
+    "glft_micro_guarded": {
+      "variant": "glft_micro_guarded",
+      "queue_model": "prob_queue",
+      "maker_fee_bps": -0.5,
+      "latency_ms": 10.0,
+      "final_pnl": -0.8366593999994962,
+      "equity_std": 0.21295553426574426,
+      "max_drawdown": -1.1015737499992821,
+      "position_std_lots": 0.23796549279758505,
+      "position_absmax_lots": 2.0,
+      "n_trades_engine": 210,
+      "n_fills_logged": 210,
+      "n_submitted": 25622,
+      "n_canceled": 25408,
+      "fill_rate": 0.008196081492467411,
+      "order_to_trade_ratio": 122.00952380952381,
+      "cancel_to_submit_ratio": 0.9916478026695809,
+      "avg_calibrated_sigma_ticks": 34.715257570958755,
+      "avg_calibrated_A": 1.0554528334691726,
+      "avg_calibrated_k_ticks": 0.02723989244137286,
+      "attribution": {
+        "n_fills": 210,
+        "notional_traded": 63066.812000000005,
+        "gross_trading_pnl": -3.990000000000057,
+        "spread_capture": 6.890999999999894,
+        "inventory_mtm": -10.880999999999947,
+        "residual_inventory_mtm": 1.6995000000001728,
+        "total_fee": -3.153340600000001,
+        "net_pnl": -0.8366594000000562,
+        "accounting_error": 4.440892098500626e-15,
+        "spread_capture_bps": 1.0926507590077479,
+        "inventory_mtm_bps": -1.7253131488555258,
+        "fee_bps": -0.5000000000000001,
+        "net_pnl_bps": -0.1326623898477786,
+        "markouts": {
+          "1s": {
+            "markout_pnl": -11.637000000000171,
+            "markout_bps": -1.8451860227214545,
+            "adverse_selection_cost": 11.637000000000171,
+            "realized_spread_pnl": -4.746000000000277,
+            "realized_spread_bps": -0.7525352637137067
+          },
+          "5s": {
+            "markout_pnl": -11.46949999999997,
+            "markout_bps": -1.8186268873080138,
+            "adverse_selection_cost": 11.46949999999997,
+            "realized_spread_pnl": -4.5785000000000755,
+            "realized_spread_bps": -0.7259761283002659
+          },
+          "30s": {
+            "markout_pnl": -12.58050000000012,
+            "markout_bps": -1.9947892720501108,
+            "adverse_selection_cost": 12.58050000000012,
+            "realized_spread_pnl": -5.689500000000225,
+            "realized_spread_bps": -0.9021385130423629
+          }
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "prob_queue_fee_-0.5bps": {
+      "variant": "prob_queue_fee_-0.5bps",
+      "queue_model": "prob_queue",
+      "maker_fee_bps": -0.5,
+      "latency_ms": 10.0,
+      "final_pnl": -0.8366593999994962,
+      "equity_std": 0.21295553426574426,
+      "max_drawdown": -1.1015737499992821,
+      "position_std_lots": 0.23796549279758505,
+      "position_absmax_lots": 2.0,
+      "n_trades_engine": 210,
+      "n_fills_logged": 210,
+      "n_submitted": 25622,
+      "n_canceled": 25408,
+      "fill_rate": 0.008196081492467411,
+      "order_to_trade_ratio": 122.00952380952381,
+      "cancel_to_submit_ratio": 0.9916478026695809,
+      "avg_calibrated_sigma_ticks": 34.715257570958755,
+      "avg_calibrated_A": 1.0554528334691726,
+      "avg_calibrated_k_ticks": 0.02723989244137286,
+      "attribution": {
+        "n_fills": 210,
+        "notional_traded": 63066.812000000005,
+        "gross_trading_pnl": -3.990000000000057,
+        "spread_capture": 6.890999999999894,
+        "inventory_mtm": -10.880999999999947,
+        "residual_inventory_mtm": 1.6995000000001728,
+        "total_fee": -3.153340600000001,
+        "net_pnl": -0.8366594000000562,
+        "accounting_error": 4.440892098500626e-15,
+        "spread_capture_bps": 1.0926507590077479,
+        "inventory_mtm_bps": -1.7253131488555258,
+        "fee_bps": -0.5000000000000001,
+        "net_pnl_bps": -0.1326623898477786,
+        "markouts": {
+          "1s": {
+            "markout_pnl": -11.637000000000171,
+            "markout_bps": -1.8451860227214545,
+            "adverse_selection_cost": 11.637000000000171,
+            "realized_spread_pnl": -4.746000000000277,
+            "realized_spread_bps": -0.7525352637137067
+          },
+          "5s": {
+            "markout_pnl": -11.46949999999997,
+            "markout_bps": -1.8186268873080138,
+            "adverse_selection_cost": 11.46949999999997,
+            "realized_spread_pnl": -4.5785000000000755,
+            "realized_spread_bps": -0.7259761283002659
+          },
+          "30s": {
+            "markout_pnl": -12.58050000000012,
+            "markout_bps": -1.9947892720501108,
+            "adverse_selection_cost": 12.58050000000012,
+            "realized_spread_pnl": -5.689500000000225,
+            "realized_spread_bps": -0.9021385130423629
+          }
+        }
+      }
+    },
+    "prob_queue_fee_0bps": {
+      "variant": "prob_queue_fee_0bps",
+      "queue_model": "prob_queue",
+      "maker_fee_bps": 0.0,
+      "latency_ms": 10.0,
+      "final_pnl": -3.9899999999994975,
+      "equity_std": 1.21331715483858,
+      "max_drawdown": -3.998499999999467,
+      "position_std_lots": 0.23796549279758505,
+      "position_absmax_lots": 2.0,
+      "n_trades_engine": 210,
+      "n_fills_logged": 210,
+      "n_submitted": 25622,
+      "n_canceled": 25408,
+      "fill_rate": 0.008196081492467411,
+      "order_to_trade_ratio": 122.00952380952381,
+      "cancel_to_submit_ratio": 0.9916478026695809,
+      "avg_calibrated_sigma_ticks": 34.715257570958755,
+      "avg_calibrated_A": 1.0554528334691726,
+      "avg_calibrated_k_ticks": 0.02723989244137286,
+      "attribution": {
+        "n_fills": 210,
+        "notional_traded": 63066.812000000005,
+        "gross_trading_pnl": -3.9900000000000535,
+        "spread_capture": 6.890999999999895,
+        "inventory_mtm": -10.880999999999947,
+        "residual_inventory_mtm": 1.6995000000001728,
+        "total_fee": 0.0,
+        "net_pnl": -3.9900000000000535,
+        "accounting_error": 1.7763568394002505e-15,
+        "spread_capture_bps": 1.0926507590077479,
+        "inventory_mtm_bps": -1.7253131488555258,
+        "fee_bps": 0.0,
+        "net_pnl_bps": -0.6326623898477781,
+        "markouts": {
+          "1s": {
+            "markout_pnl": -11.637000000000171,
+            "markout_bps": -1.8451860227214545,
+            "adverse_selection_cost": 11.637000000000171,
+            "realized_spread_pnl": -4.746000000000276,
+            "realized_spread_bps": -0.7525352637137066
+          },
+          "5s": {
+            "markout_pnl": -11.46949999999997,
+            "markout_bps": -1.8186268873080138,
+            "adverse_selection_cost": 11.46949999999997,
+            "realized_spread_pnl": -4.578500000000075,
+            "realized_spread_bps": -0.7259761283002658
+          },
+          "30s": {
+            "markout_pnl": -12.58050000000012,
+            "markout_bps": -1.9947892720501108,
+            "adverse_selection_cost": 12.58050000000012,
+            "realized_spread_pnl": -5.6895000000002245,
+            "realized_spread_bps": -0.9021385130423628
+          }
+        }
+      }
+    },
+    "prob_queue_fee_2bps": {
+      "variant": "prob_queue_fee_2bps",
+      "queue_model": "prob_queue",
+      "maker_fee_bps": 2.0,
+      "latency_ms": 10.0,
+      "final_pnl": -13.58289739999947,
+      "equity_std": 4.359977605707123,
+      "max_drawdown": -13.58289739999947,
+      "position_std_lots": 0.20343948730058894,
+      "position_absmax_lots": 2.0,
+      "n_trades_engine": 180,
+      "n_fills_logged": 180,
+      "n_submitted": 25800,
+      "n_canceled": 25616,
+      "fill_rate": 0.0069767441860465115,
+      "order_to_trade_ratio": 143.33333333333334,
+      "cancel_to_submit_ratio": 0.9928682170542635,
+      "avg_calibrated_sigma_ticks": 34.715257570958755,
+      "avg_calibrated_A": 1.0554528334691726,
+      "avg_calibrated_k_ticks": 0.02723989244137286,
+      "attribution": {
+        "n_fills": 180,
+        "notional_traded": 54039.487,
+        "gross_trading_pnl": -2.774999999999998,
+        "spread_capture": 6.404499999999916,
+        "inventory_mtm": -9.179499999999916,
+        "residual_inventory_mtm": 0.9615000000001146,
+        "total_fee": 10.807897400000002,
+        "net_pnl": -13.5828974,
+        "accounting_error": 0.0,
+        "spread_capture_bps": 1.185151887174635,
+        "inventory_mtm_bps": -1.6986652741540487,
+        "fee_bps": 2.0,
+        "net_pnl_bps": -2.5135133869794135,
+        "markouts": {
+          "1s": {
+            "markout_pnl": -9.841500000000133,
+            "markout_bps": -1.821168287552421,
+            "adverse_selection_cost": 9.841500000000133,
+            "realized_spread_pnl": -3.437000000000217,
+            "realized_spread_bps": -0.6360164003777861
+          },
+          "5s": {
+            "markout_pnl": -9.518500000000039,
+            "markout_bps": -1.7613971798066916,
+            "adverse_selection_cost": 9.518500000000039,
+            "realized_spread_pnl": -3.1140000000001224,
+            "realized_spread_bps": -0.5762452926320567
+          },
+          "30s": {
+            "markout_pnl": -10.14100000000003,
+            "markout_bps": -1.8765907233723425,
+            "adverse_selection_cost": 10.14100000000003,
+            "realized_spread_pnl": -3.736500000000114,
+            "realized_spread_bps": -0.6914388361977074
+          }
+        }
+      }
+    },
+    "risk_adverse_fee_-0.5bps": {
+      "variant": "risk_adverse_fee_-0.5bps",
+      "queue_model": "risk_adverse",
+      "maker_fee_bps": -0.5,
+      "latency_ms": 10.0,
+      "final_pnl": -0.8366593999994962,
+      "equity_std": 0.2129564212959829,
+      "max_drawdown": -1.1015737499992821,
+      "position_std_lots": 0.23807896125412148,
+      "position_absmax_lots": 2.0,
+      "n_trades_engine": 210,
+      "n_fills_logged": 210,
+      "n_submitted": 25620,
+      "n_canceled": 25406,
+      "fill_rate": 0.00819672131147541,
+      "order_to_trade_ratio": 122.0,
+      "cancel_to_submit_ratio": 0.9916471506635441,
+      "avg_calibrated_sigma_ticks": 34.715257570958755,
+      "avg_calibrated_A": 1.0554528334691726,
+      "avg_calibrated_k_ticks": 0.02723989244137286,
+      "attribution": {
+        "n_fills": 210,
+        "notional_traded": 63066.812000000005,
+        "gross_trading_pnl": -3.9900000000000544,
+        "spread_capture": 6.890999999999895,
+        "inventory_mtm": -10.880999999999947,
+        "residual_inventory_mtm": 1.6995000000001728,
+        "total_fee": -3.153340600000001,
+        "net_pnl": -0.8366594000000536,
+        "accounting_error": 2.6645352591003757e-15,
+        "spread_capture_bps": 1.0926507590077479,
+        "inventory_mtm_bps": -1.7253131488555258,
+        "fee_bps": -0.5000000000000001,
+        "net_pnl_bps": -0.13266238984777817,
+        "markouts": {
+          "1s": {
+            "markout_pnl": -11.637000000000171,
+            "markout_bps": -1.8451860227214545,
+            "adverse_selection_cost": 11.637000000000171,
+            "realized_spread_pnl": -4.746000000000276,
+            "realized_spread_bps": -0.7525352637137066
+          },
+          "5s": {
+            "markout_pnl": -11.46949999999997,
+            "markout_bps": -1.8186268873080138,
+            "adverse_selection_cost": 11.46949999999997,
+            "realized_spread_pnl": -4.578500000000075,
+            "realized_spread_bps": -0.7259761283002658
+          },
+          "30s": {
+            "markout_pnl": -12.58050000000012,
+            "markout_bps": -1.9947892720501108,
+            "adverse_selection_cost": 12.58050000000012,
+            "realized_spread_pnl": -5.6895000000002245,
+            "realized_spread_bps": -0.9021385130423628
+          }
+        }
+      }
+    },
+    "risk_adverse_fee_0bps": {
+      "variant": "risk_adverse_fee_0bps",
+      "queue_model": "risk_adverse",
+      "maker_fee_bps": 0.0,
+      "latency_ms": 10.0,
+      "final_pnl": -3.9899999999994975,
+      "equity_std": 1.2133171846039492,
+      "max_drawdown": -3.998499999999467,
+      "position_std_lots": 0.23807896125412148,
+      "position_absmax_lots": 2.0,
+      "n_trades_engine": 210,
+      "n_fills_logged": 210,
+      "n_submitted": 25620,
+      "n_canceled": 25406,
+      "fill_rate": 0.00819672131147541,
+      "order_to_trade_ratio": 122.0,
+      "cancel_to_submit_ratio": 0.9916471506635441,
+      "avg_calibrated_sigma_ticks": 34.715257570958755,
+      "avg_calibrated_A": 1.0554528334691726,
+      "avg_calibrated_k_ticks": 0.02723989244137286,
+      "attribution": {
+        "n_fills": 210,
+        "notional_traded": 63066.812000000005,
+        "gross_trading_pnl": -3.9900000000000553,
+        "spread_capture": 6.890999999999895,
+        "inventory_mtm": -10.880999999999947,
+        "residual_inventory_mtm": 1.6995000000001728,
+        "total_fee": 0.0,
+        "net_pnl": -3.9900000000000553,
+        "accounting_error": 3.552713678800501e-15,
+        "spread_capture_bps": 1.0926507590077479,
+        "inventory_mtm_bps": -1.7253131488555258,
+        "fee_bps": 0.0,
+        "net_pnl_bps": -0.6326623898477785,
+        "markouts": {
+          "1s": {
+            "markout_pnl": -11.637000000000171,
+            "markout_bps": -1.8451860227214545,
+            "adverse_selection_cost": 11.637000000000171,
+            "realized_spread_pnl": -4.746000000000276,
+            "realized_spread_bps": -0.7525352637137066
+          },
+          "5s": {
+            "markout_pnl": -11.46949999999997,
+            "markout_bps": -1.8186268873080138,
+            "adverse_selection_cost": 11.46949999999997,
+            "realized_spread_pnl": -4.578500000000075,
+            "realized_spread_bps": -0.7259761283002658
+          },
+          "30s": {
+            "markout_pnl": -12.58050000000012,
+            "markout_bps": -1.9947892720501108,
+            "adverse_selection_cost": 12.58050000000012,
+            "realized_spread_pnl": -5.6895000000002245,
+            "realized_spread_bps": -0.9021385130423628
+          }
+        }
+      }
+    },
+    "risk_adverse_fee_2bps": {
+      "variant": "risk_adverse_fee_2bps",
+      "queue_model": "risk_adverse",
+      "maker_fee_bps": 2.0,
+      "latency_ms": 10.0,
+      "final_pnl": -13.58289739999947,
+      "equity_std": 4.359985483608655,
+      "max_drawdown": -13.58289739999947,
+      "position_std_lots": 0.20499384723788636,
+      "position_absmax_lots": 2.0,
+      "n_trades_engine": 180,
+      "n_fills_logged": 180,
+      "n_submitted": 25797,
+      "n_canceled": 25613,
+      "fill_rate": 0.006977555529712757,
+      "order_to_trade_ratio": 143.31666666666666,
+      "cancel_to_submit_ratio": 0.9928673876807381,
+      "avg_calibrated_sigma_ticks": 34.715257570958755,
+      "avg_calibrated_A": 1.0554528334691726,
+      "avg_calibrated_k_ticks": 0.02723989244137286,
+      "attribution": {
+        "n_fills": 180,
+        "notional_traded": 54039.487,
+        "gross_trading_pnl": -2.7749999999999964,
+        "spread_capture": 6.404499999999916,
+        "inventory_mtm": -9.179499999999916,
+        "residual_inventory_mtm": 0.9615000000001146,
+        "total_fee": 10.807897400000002,
+        "net_pnl": -13.582897399999998,
+        "accounting_error": 1.7763568394002505e-15,
+        "spread_capture_bps": 1.185151887174635,
+        "inventory_mtm_bps": -1.6986652741540487,
+        "fee_bps": 2.0,
+        "net_pnl_bps": -2.5135133869794135,
+        "markouts": {
+          "1s": {
+            "markout_pnl": -9.841500000000133,
+            "markout_bps": -1.821168287552421,
+            "adverse_selection_cost": 9.841500000000133,
+            "realized_spread_pnl": -3.437000000000217,
+            "realized_spread_bps": -0.6360164003777861
+          },
+          "5s": {
+            "markout_pnl": -9.503500000000075,
+            "markout_bps": -1.758621431768972,
+            "adverse_selection_cost": 9.503500000000075,
+            "realized_spread_pnl": -3.099000000000159,
+            "realized_spread_bps": -0.5734695445943369
+          },
+          "30s": {
+            "markout_pnl": -10.14100000000003,
+            "markout_bps": -1.8765907233723425,
+            "adverse_selection_cost": 10.14100000000003,
+            "realized_spread_pnl": -3.736500000000114,
+            "realized_spread_bps": -0.6914388361977074
+          }
+        }
+      }
+    }
+  }
+}

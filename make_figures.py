@@ -33,7 +33,14 @@ def _save(fig, name):
 
 def fig_hft_inventory_path():
     """Track A: inventory time series, inventory vs symmetric, in the real LOB engine."""
-    ts = np.load(os.path.join(RESULTS, "track_a_timeseries.npz"))
+    npz_path = os.path.join(RESULTS, "track_a_timeseries.npz")
+    if not os.path.exists(npz_path):
+        print(
+            f"[skip] {npz_path} not found; run "
+            "'python track_a_hftbacktest/run_hft.py' first to generate fig5_hft_inventory_path."
+        )
+        return False
+    ts = np.load(npz_path)
     inv_t = (ts["inv_ts"] - ts["inv_ts"][0]) / 1e9
     sym_t = (ts["sym_ts"] - ts["sym_ts"][0]) / 1e9
     fig, ax = plt.subplots(figsize=(8, 4.2))
@@ -46,6 +53,7 @@ def fig_hft_inventory_path():
     ax.legend(loc="best", fontsize=9)
     fig.tight_layout()
     _save(fig, "fig5_hft_inventory_path")
+    return True
 
 
 def _load(name):
@@ -78,6 +86,10 @@ def fig_cross_track_inventory_std():
         if d:
             specs.append((label, d, "position_std"))
 
+    if not specs:
+        print("[skip] no track summary JSON files found; skipped fig6_cross_track_inventory_std.")
+        return False
+
     labels = [s[0] for s in specs]
     inv_std = [s[1]["inventory"][s[2]] for s in specs]
     sym_std = [s[1]["symmetric"][s[2]] for s in specs]
@@ -97,6 +109,7 @@ def fig_cross_track_inventory_std():
     ax.grid(alpha=0.3, axis="y")
     fig.tight_layout()
     _save(fig, "fig6_cross_track_inventory_std")
+    return True
 
 
 def fig_track_a_real_pnl():
@@ -107,7 +120,7 @@ def fig_track_a_real_pnl():
     summary is absent."""
     d = _load("track_a_real_summary.json")
     if not d or "pnl_std" not in d.get("inventory", {}):
-        return
+        return False
     names = ["库存策略", "对称基准"]
     means = [d["inventory"]["pnl_mean"], d["symmetric"]["pnl_mean"]]
     stds = [d["inventory"]["pnl_std"], d["symmetric"]["pnl_std"]]
@@ -126,13 +139,114 @@ def fig_track_a_real_pnl():
     ax.grid(alpha=0.3, axis="y")
     fig.tight_layout()
     _save(fig, "fig7_track_a_real_pnl")
+    return True
+
+
+def fig_glft_l2_attribution():
+    """Layers 2-3 real Tardis L2: 4-way ablation, PnL attribution, and fee-tier sensitivity."""
+    btc = _load("track_a_glft_btcusdt_l2_summary.json")
+    eth = _load("track_a_glft_ethusdt_l2_summary.json")
+    if not btc and not eth:
+        return False
+
+    primary = btc or eth
+    primary_label = "BTCUSDT 2020-02-01 (2h L2)" if btc else "ETHUSDT 2024-05-01 (1h L2)"
+    ts_name = "track_a_glft_btcusdt_l2_timeseries.npz" if btc else "track_a_glft_ethusdt_l2_timeseries.npz"
+    ts_path = os.path.join(RESULTS, ts_name)
+
+    fig, axes = plt.subplots(1, 3, figsize=(15.0, 4.4))
+
+    # Panel A: 4-way ablation Net PnL on BTC & ETH
+    variants = ["symmetric", "as_naive", "glft_calibrated", "glft_micro_guarded"]
+    vlabels = ["对称基准", "朴素AS", "GLFT校准", "GLFT+微结构\n+风控"]
+    x = np.arange(len(variants))
+    ax0 = axes[0]
+    if btc and eth:
+        w = 0.36
+        b_pnl = [btc["ablation"][v]["final_pnl"] for v in variants]
+        e_pnl = [eth["ablation"][v]["final_pnl"] for v in variants]
+        ax0.bar(x - w / 2, b_pnl, w, label="BTCUSDT (2h)", color=plotstyle.COLOR_INVENTORY)
+        ax0.bar(x + w / 2, e_pnl, w, label="ETHUSDT (1h)", color=plotstyle.COLOR_SYMMETRIC)
+        ax0.legend(fontsize=8)
+    else:
+        p_pnl = [primary["ablation"][v]["final_pnl"] for v in variants]
+        ax0.bar(x, p_pnl, 0.55, color=plotstyle.COLOR_INVENTORY)
+    ax0.axhline(0, color="black", lw=0.7)
+    ax0.set_xticks(x)
+    ax0.set_xticklabels(vlabels, fontsize=8.5)
+    ax0.set_ylabel("净盈亏 (USDT, -0.5 bp返佣)")
+    ax0.set_title("A. 真实 L2 四档消融净盈亏")
+    ax0.grid(alpha=0.3, axis="y")
+
+    # Panel B: PnL decomposition across fee tiers on primary L2 feed (glft_micro_guarded)
+    ax1 = axes[1]
+    tiers = ["prob_queue_fee_-0.5bps", "prob_queue_fee_0bps", "prob_queue_fee_2bps"]
+    tlabels = ["-0.5 bp\nMaker返佣", "0 bp\nVIP零费", "+2.0 bp\n普通Maker"]
+    comp_names = ["价差捕获", "30s Markout", "残余库存", "费率/返佣", "净PnL"]
+    comp_colors = ["#2A9D8F", "#E76F51", "#8D99AE", "#F4A261", "#264653"]
+    tx = np.arange(len(tiers))
+    bw = 0.15
+    for idx_c, cname in enumerate(comp_names):
+        vals = []
+        for tk in tiers:
+            a = primary["sensitivity"][tk]["attribution"]
+            if cname == "价差捕获":
+                vals.append(a["spread_capture"])
+            elif cname == "30s Markout":
+                vals.append(a["markouts"]["30s"]["markout_pnl"])
+            elif cname == "残余库存":
+                vals.append(a["residual_inventory_mtm"])
+            elif cname == "费率/返佣":
+                vals.append(-a["total_fee"])
+            else:
+                vals.append(a["net_pnl"])
+        ax1.bar(tx + (idx_c - 2) * bw, vals, bw, label=cname, color=comp_colors[idx_c])
+    ax1.axhline(0, color="black", lw=0.7)
+    ax1.set_xticks(tx)
+    ax1.set_xticklabels(tlabels, fontsize=8.5)
+    ax1.set_ylabel("USDT")
+    ax1.set_title(f"B. 损益归因与费率敏感性 ({primary_label})")
+    ax1.legend(fontsize=7.5, ncol=2, loc="upper right")
+    ax1.grid(alpha=0.3, axis="y")
+
+    # Panel C: Inventory path comparison on primary L2 feed
+    ax2 = axes[2]
+    if os.path.exists(ts_path):
+        ts = np.load(ts_path)
+        t_min = (ts["symmetric_ts"] - ts["symmetric_ts"][0]) / 60e9
+        ax2.plot(t_min, ts["symmetric_pos"], color=plotstyle.COLOR_SYMMETRIC, lw=0.9, alpha=0.85, label="对称基准")
+        t_m2 = (ts["glft_calibrated_ts"] - ts["glft_calibrated_ts"][0]) / 60e9
+        ax2.plot(t_m2, ts["glft_calibrated_pos"], color="#457B9D", lw=1.0, alpha=0.9, label="GLFT校准")
+        t_m3 = (ts["glft_micro_guarded_ts"] - ts["glft_micro_guarded_ts"][0]) / 60e9
+        ax2.plot(t_m3, ts["glft_micro_guarded_pos"], color=plotstyle.COLOR_INVENTORY, lw=1.1, label="GLFT+微结构+风控")
+        ax2.axhline(0, color="black", lw=0.6, alpha=0.5)
+        ax2.set_xlabel("时间 (分钟)")
+        ax2.set_ylabel("库存 (手)")
+        ax2.set_title(f"C. 真实 L2 库存路径 ({primary_label})")
+        ax2.legend(fontsize=8, loc="best")
+        ax2.grid(alpha=0.3)
+    else:
+        ax2.text(0.5, 0.5, "timeseries npz not found", ha="center", va="center")
+
+    fig.tight_layout()
+    _save(fig, "fig10_glft_l2_attribution")
+    return True
 
 
 def main():
-    fig_hft_inventory_path()
-    fig_cross_track_inventory_std()
-    fig_track_a_real_pnl()
-    print("wrote fig5/fig6/fig7 to", FIG)
+    written = []
+    if fig_hft_inventory_path():
+        written.append("fig5")
+    if fig_cross_track_inventory_std():
+        written.append("fig6")
+    if fig_track_a_real_pnl():
+        written.append("fig7")
+    if fig_glft_l2_attribution():
+        written.append("fig10")
+    if written:
+        print(f"wrote {'/'.join(written)} to", FIG)
+    else:
+        print("no figures written; missing required inputs in", RESULTS)
 
 
 if __name__ == "__main__":

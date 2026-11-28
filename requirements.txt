@@ -3,19 +3,23 @@ numpy>=2.0
 pandas>=2.0
 matplotlib>=3.8
 numba>=0.60
-scipy>=1.11
 tushare>=1.4
+six>=1.16              # runtime dependency of tushare (not declared in tushare metadata)
 pytest>=8.0
 tabulate>=0.9
 
 # Track A: real limit-order-book backtesting engine.
 #   - make_feed.py        : synthetic A-S feed (offline, default)
 #   - download_data.py    : REAL Binance USD-M data -> hftbacktest feed (pandas)
+#   - download_tardis_l2.py: Tardis.dev full multi-level L2 + recorded WS JSONL -> .npz
+#   - record_binance_l2.py: live Binance L2 + aggTrade WebSocket recorder
+#   - run_glft_hft.py     : GLFT + microstructure + PnL/markout attribution engine
 #   - run_real_windows.py : aggregate the A-S rule over several real windows
 hftbacktest>=2.4
+websockets>=13.0
 
 # Track B: Hummingbot is a heavy Docker runtime and is NOT installed here.
-#   - as_market_making.py        : drop-in ScriptStrategyBase for a real install
+#   - as_market_making.py        : drop-in StrategyV2Base script for a real install
 #   - docker-compose.yml + RUNBOOK.md : turnkey real paper-trade run (needs Docker)
 #   - parse_hummingbot_logs.py   : real fill logs -> metrics (validated on sample)
 #   - run_hummingbot_sim.py      : offline cadence reproduction (no install needed)

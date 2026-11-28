@@ -1,0 +1,302 @@
+{"type": "mid", "ts_ns": 1795789826683847000, "mid": 1715.9750000000001}
+{"type": "submit", "ts_ns": 1795789826683847000, "side": "BUY", "price": 1715.96, "amount": 0.05, "mid": 1715.9750000000001}
+{"type": "submit", "ts_ns": 1795789826683847000, "side": "SELL", "price": 1716.05, "amount": 0.05, "mid": 1715.9750000000001}
+{"type": "fill", "ts_ns": 1795789826854545800, "side": "BUY", "price": 1715.96, "amount": 0.05, "fee": -0.0042899, "mid_at_fill": 1715.9750000000001, "inv_lots": 1.0}
+{"type": "mid", "ts_ns": 1795789827764224700, "mid": 1714.825}
+{"type": "submit", "ts_ns": 1795789827764224700, "side": "BUY", "price": 1714.76, "amount": 0.05, "mid": 1714.825}
+{"type": "fill", "ts_ns": 1795789828467331400, "side": "BUY", "price": 1714.76, "amount": 0.05, "fee": -0.004286900000000001, "mid_at_fill": 1714.795, "inv_lots": 2.0}
+{"type": "mid", "ts_ns": 1795789828850544100, "mid": 1713.925}
+{"type": "submit", "ts_ns": 1795789828850544100, "side": "BUY", "price": 1713.76, "amount": 0.05, "mid": 1713.925}
+{"type": "submit", "ts_ns": 1795789828850544100, "side": "SELL", "price": 1713.93, "amount": 0.05, "mid": 1713.925}
+{"type": "fill", "ts_ns": 1795789829128708600, "side": "SELL", "price": 1713.93, "amount": 0.05, "fee": -0.004284825000000001, "mid_at_fill": 1714.075, "inv_lots": 1.0}
+{"type": "fill", "ts_ns": 1795789829274873500, "side": "BUY", "price": 1713.76, "amount": 0.05, "fee": -0.0042844, "mid_at_fill": 1713.9650000000001, "inv_lots": 2.0}
+{"type": "mid", "ts_ns": 1795789829944849500, "mid": 1712.335}
+{"type": "submit", "ts_ns": 1795789829944849500, "side": "BUY", "price": 1712.23, "amount": 0.05, "mid": 1712.335}
+{"type": "submit", "ts_ns": 1795789829944849500, "side": "SELL", "price": 1712.34, "amount": 0.05, "mid": 1712.335}
+{"type": "fill", "ts_ns": 1795789830052219400, "side": "BUY", "price": 1712.23, "amount": 0.05, "fee": -0.004280575000000001, "mid_at_fill": 1712.165, "inv_lots": 3.0}
+{"type": "fill", "ts_ns": 1795789830114851200, "side": "SELL", "price": 1712.34, "amount": 0.05, "fee": -0.00428085, "mid_at_fill": 1712.165, "inv_lots": 2.0}
+{"type": "mid", "ts_ns": 1795789830993640100, "mid": 1714.275}
+{"type": "submit", "ts_ns": 1795789830993640100, "side": "BUY", "price": 1714.12, "amount": 0.05, "mid": 1714.275}
+{"type": "submit", "ts_ns": 1795789830993640100, "side": "SELL", "price": 1714.28, "amount": 0.05, "mid": 1714.275}
+{"type": "fill", "ts_ns": 1795789831094467100, "side": "SELL", "price": 1714.28, "amount": 0.05, "fee": -0.0042857, "mid_at_fill": 1714.145, "inv_lots": 1.0}
+{"type": "mid", "ts_ns": 1795789832038876200, "mid": 1714.645}
+{"type": "submit", "ts_ns": 1795789832038876200, "side": "SELL", "price": 1714.67, "amount": 0.05, "mid": 1714.645}
+{"type": "fill", "ts_ns": 1795789832902243600, "side": "BUY", "price": 1714.12, "amount": 0.05, "fee": -0.004285300000000001, "mid_at_fill": 1714.505, "inv_lots": 2.0}
+{"type": "mid", "ts_ns": 1795789833039701700, "mid": 1713.625}
+{"type": "submit", "ts_ns": 1795789833039701700, "side": "BUY", "price": 1713.48, "amount": 0.05, "mid": 1713.625}
+{"type": "mid", "ts_ns": 1795789834139814400, "mid": 1713.9850000000001}
+{"type": "submit", "ts_ns": 1795789834139814400, "side": "SELL", "price": 1714.02, "amount": 0.05, "mid": 1713.9850000000001}
+{"type": "fill", "ts_ns": 1795789834259614300, "side": "SELL", "price": 1714.02, "amount": 0.05, "fee": -0.00428505, "mid_at_fill": 1714.045, "inv_lots": 1.0}
+{"type": "mid", "ts_ns": 1795789835139839100, "mid": 1714.695}
+{"type": "submit", "ts_ns": 1795789835139839100, "side": "BUY", "price": 1714.66, "amount": 0.05, "mid": 1714.695}
+{"type": "submit", "ts_ns": 1795789835139839100, "side": "SELL", "price": 1714.75, "amount": 0.05, "mid": 1714.695}
+{"type": "fill", "ts_ns": 1795789835326127600, "side": "SELL", "price": 1714.75, "amount": 0.05, "fee": -0.004286875000000001, "mid_at_fill": 1714.695, "inv_lots": 0.0}
+{"type": "mid", "ts_ns": 1795789836238377800, "mid": 1714.835}
+{"type": "submit", "ts_ns": 1795789836238377800, "side": "SELL", "price": 1714.84, "amount": 0.05, "mid": 1714.835}
+{"type": "fill", "ts_ns": 1795789837004098300, "side": "SELL", "price": 1714.84, "amount": 0.05, "fee": -0.0042871, "mid_at_fill": 1714.825, "inv_lots": -1.0}
+{"type": "mid", "ts_ns": 1795789837238948400, "mid": 1715.265}
+{"type": "submit", "ts_ns": 1795789837238948400, "side": "BUY", "price": 1715.24, "amount": 0.05, "mid": 1715.265}
+{"type": "submit", "ts_ns": 1795789837238948400, "side": "SELL", "price": 1715.33, "amount": 0.05, "mid": 1715.265}
+{"type": "fill", "ts_ns": 1795789837440375700, "side": "SELL", "price": 1715.33, "amount": 0.05, "fee": -0.004288325, "mid_at_fill": 1715.275, "inv_lots": -2.0}
+{"type": "fill", "ts_ns": 1795789837666468300, "side": "BUY", "price": 1715.24, "amount": 0.05, "fee": -0.0042881, "mid_at_fill": 1715.355, "inv_lots": -1.0}
+{"type": "mid", "ts_ns": 1795789838338632300, "mid": 1714.625}
+{"type": "submit", "ts_ns": 1795789838338632300, "side": "BUY", "price": 1714.57, "amount": 0.05, "mid": 1714.625}
+{"type": "submit", "ts_ns": 1795789838338632300, "side": "SELL", "price": 1714.66, "amount": 0.05, "mid": 1714.625}
+{"type": "fill", "ts_ns": 1795789838479084800, "side": "SELL", "price": 1714.66, "amount": 0.05, "fee": -0.00428665, "mid_at_fill": 1714.955, "inv_lots": -2.0}
+{"type": "mid", "ts_ns": 1795789839342003400, "mid": 1715.295}
+{"type": "submit", "ts_ns": 1795789839342003400, "side": "SELL", "price": 1715.43, "amount": 0.05, "mid": 1715.295}
+{"type": "fill", "ts_ns": 1795789840254829600, "side": "SELL", "price": 1715.43, "amount": 0.05, "fee": -0.004288575, "mid_at_fill": 1715.44, "inv_lots": -3.0}
+{"type": "mid", "ts_ns": 1795789840438682600, "mid": 1715.695}
+{"type": "submit", "ts_ns": 1795789840438682600, "side": "BUY", "price": 1715.69, "amount": 0.05, "mid": 1715.695}
+{"type": "submit", "ts_ns": 1795789840438682600, "side": "SELL", "price": 1715.85, "amount": 0.05, "mid": 1715.695}
+{"type": "fill", "ts_ns": 1795789840776653500, "side": "SELL", "price": 1715.85, "amount": 0.05, "fee": -0.004289625, "mid_at_fill": 1716.205, "inv_lots": -4.0}
+{"type": "mid", "ts_ns": 1795789841439682100, "mid": 1716.415}
+{"type": "submit", "ts_ns": 1795789841439682100, "side": "SELL", "price": 1716.55, "amount": 0.05, "mid": 1716.415}
+{"type": "fill", "ts_ns": 1795789841690454600, "side": "SELL", "price": 1716.55, "amount": 0.05, "fee": -0.004291375, "mid_at_fill": 1716.515, "inv_lots": -5.0}
+{"type": "mid", "ts_ns": 1795789842539737000, "mid": 1716.775}
+{"type": "submit", "ts_ns": 1795789842539737000, "side": "BUY", "price": 1716.77, "amount": 0.05, "mid": 1716.775}
+{"type": "submit", "ts_ns": 1795789842539737000, "side": "SELL", "price": 1718.25, "amount": 0.05, "mid": 1716.775}
+{"type": "fill", "ts_ns": 1795789843403766400, "side": "BUY", "price": 1716.77, "amount": 0.05, "fee": -0.004291925, "mid_at_fill": 1716.7250000000001, "inv_lots": -4.0}
+{"type": "mid", "ts_ns": 1795789843637238900, "mid": 1716.395}
+{"type": "submit", "ts_ns": 1795789843637238900, "side": "BUY", "price": 1716.39, "amount": 0.05, "mid": 1716.395}
+{"type": "fill", "ts_ns": 1795789844619911400, "side": "BUY", "price": 1716.39, "amount": 0.05, "fee": -0.004290975000000001, "mid_at_fill": 1716.555, "inv_lots": -3.0}
+{"type": "mid", "ts_ns": 1795789844637885600, "mid": 1716.365}
+{"type": "submit", "ts_ns": 1795789844637885600, "side": "BUY", "price": 1716.36, "amount": 0.05, "mid": 1716.365}
+{"type": "submit", "ts_ns": 1795789844637885600, "side": "SELL", "price": 1716.98, "amount": 0.05, "mid": 1716.365}
+{"type": "fill", "ts_ns": 1795789845020232300, "side": "BUY", "price": 1716.36, "amount": 0.05, "fee": -0.0042909, "mid_at_fill": 1716.365, "inv_lots": -2.0}
+{"type": "mid", "ts_ns": 1795789845738202400, "mid": 1716.335}
+{"type": "submit", "ts_ns": 1795789845738202400, "side": "BUY", "price": 1716.33, "amount": 0.05, "mid": 1716.335}
+{"type": "submit", "ts_ns": 1795789845738202400, "side": "SELL", "price": 1717.2, "amount": 0.05, "mid": 1716.335}
+{"type": "mid", "ts_ns": 1795789846845322700, "mid": 1716.455}
+{"type": "mid", "ts_ns": 1795789847936798700, "mid": 1717.045}
+{"type": "submit", "ts_ns": 1795789847936798700, "side": "BUY", "price": 1717.04, "amount": 0.05, "mid": 1717.045}
+{"type": "submit", "ts_ns": 1795789847936798700, "side": "SELL", "price": 1717.46, "amount": 0.05, "mid": 1717.045}
+{"type": "fill", "ts_ns": 1795789848654857200, "side": "BUY", "price": 1717.04, "amount": 0.05, "fee": -0.0042926, "mid_at_fill": 1717.045, "inv_lots": -1.0}
+{"type": "mid", "ts_ns": 1795789848943335100, "mid": 1716.385}
+{"type": "submit", "ts_ns": 1795789848943335100, "side": "BUY", "price": 1716.33, "amount": 0.05, "mid": 1716.385}
+{"type": "fill", "ts_ns": 1795789849634228200, "side": "BUY", "price": 1716.33, "amount": 0.05, "fee": -0.004290825000000001, "mid_at_fill": 1716.125, "inv_lots": 0.0}
+{"type": "mid", "ts_ns": 1795789850037106800, "mid": 1716.125}
+{"type": "submit", "ts_ns": 1795789850037106800, "side": "BUY", "price": 1716.12, "amount": 0.05, "mid": 1716.125}
+{"type": "submit", "ts_ns": 1795789850037106800, "side": "SELL", "price": 1716.23, "amount": 0.05, "mid": 1716.125}
+{"type": "fill", "ts_ns": 1795789850154466600, "side": "SELL", "price": 1716.23, "amount": 0.05, "fee": -0.0042905750000000005, "mid_at_fill": 1716.205, "inv_lots": -1.0}
+{"type": "fill", "ts_ns": 1795789850461498600, "side": "BUY", "price": 1716.12, "amount": 0.05, "fee": -0.0042902999999999995, "mid_at_fill": 1716.295, "inv_lots": 0.0}
+{"type": "mid", "ts_ns": 1795789851039153300, "mid": 1716.015}
+{"type": "submit", "ts_ns": 1795789851039153300, "side": "BUY", "price": 1715.94, "amount": 0.05, "mid": 1716.015}
+{"type": "submit", "ts_ns": 1795789851039153300, "side": "SELL", "price": 1716.03, "amount": 0.05, "mid": 1716.015}
+{"type": "fill", "ts_ns": 1795789851191816600, "side": "SELL", "price": 1716.03, "amount": 0.05, "fee": -0.004290075, "mid_at_fill": 1716.185, "inv_lots": -1.0}
+{"type": "mid", "ts_ns": 1795789852137210500, "mid": 1716.055}
+{"type": "submit", "ts_ns": 1795789852137210500, "side": "SELL", "price": 1716.43, "amount": 0.05, "mid": 1716.055}
+{"type": "fill", "ts_ns": 1795789852889888900, "side": "SELL", "price": 1716.43, "amount": 0.05, "fee": -0.004291075000000001, "mid_at_fill": 1716.425, "inv_lots": -2.0}
+{"type": "mid", "ts_ns": 1795789853137323300, "mid": 1716.515}
+{"type": "submit", "ts_ns": 1795789853137323300, "side": "BUY", "price": 1716.51, "amount": 0.05, "mid": 1716.515}
+{"type": "submit", "ts_ns": 1795789853137323300, "side": "SELL", "price": 1717.75, "amount": 0.05, "mid": 1716.515}
+{"type": "mid", "ts_ns": 1795789854235909100, "mid": 1717.295}
+{"type": "submit", "ts_ns": 1795789854235909100, "side": "SELL", "price": 1718.66, "amount": 0.05, "mid": 1717.295}
+{"type": "mid", "ts_ns": 1795789855251854000, "mid": 1717.705}
+{"type": "submit", "ts_ns": 1795789855251854000, "side": "BUY", "price": 1717.7, "amount": 0.05, "mid": 1717.705}
+{"type": "submit", "ts_ns": 1795789855251854000, "side": "SELL", "price": 1718.75, "amount": 0.05, "mid": 1717.705}
+{"type": "fill", "ts_ns": 1795789855359960100, "side": "BUY", "price": 1717.7, "amount": 0.05, "fee": -0.00429425, "mid_at_fill": 1717.67, "inv_lots": -1.0}
+{"type": "mid", "ts_ns": 1795789856252424600, "mid": 1717.565}
+{"type": "submit", "ts_ns": 1795789856252424600, "side": "BUY", "price": 1717.56, "amount": 0.05, "mid": 1717.565}
+{"type": "fill", "ts_ns": 1795789856650637800, "side": "BUY", "price": 1717.56, "amount": 0.05, "fee": -0.0042939, "mid_at_fill": 1717.415, "inv_lots": 0.0}
+{"type": "mid", "ts_ns": 1795789857336775000, "mid": 1716.065}
+{"type": "submit", "ts_ns": 1795789857336775000, "side": "BUY", "price": 1715.66, "amount": 0.05, "mid": 1716.065}
+{"type": "submit", "ts_ns": 1795789857336775000, "side": "SELL", "price": 1716.07, "amount": 0.05, "mid": 1716.065}
+{"type": "fill", "ts_ns": 1795789857558196500, "side": "BUY", "price": 1715.66, "amount": 0.05, "fee": -0.004289150000000001, "mid_at_fill": 1715.685, "inv_lots": 1.0}
+{"type": "mid", "ts_ns": 1795789858336937100, "mid": 1715.555}
+{"type": "submit", "ts_ns": 1795789858336937100, "side": "BUY", "price": 1714.96, "amount": 0.05, "mid": 1715.555}
+{"type": "fill", "ts_ns": 1795789859253817700, "side": "BUY", "price": 1714.96, "amount": 0.05, "fee": -0.0042874, "mid_at_fill": 1714.9650000000001, "inv_lots": 2.0}
+{"type": "mid", "ts_ns": 1795789859337612400, "mid": 1715.055}
+{"type": "submit", "ts_ns": 1795789859337612400, "side": "BUY", "price": 1714.09, "amount": 0.05, "mid": 1715.055}
+{"type": "submit", "ts_ns": 1795789859337612400, "side": "SELL", "price": 1715.06, "amount": 0.05, "mid": 1715.055}
+{"type": "fill", "ts_ns": 1795789859438359300, "side": "SELL", "price": 1715.06, "amount": 0.05, "fee": -0.00428765, "mid_at_fill": 1715.205, "inv_lots": 1.0}
+{"type": "mid", "ts_ns": 1795789860342473300, "mid": 1714.9850000000001}
+{"type": "submit", "ts_ns": 1795789860342473300, "side": "SELL", "price": 1714.99, "amount": 0.05, "mid": 1714.9850000000001}
+{"type": "fill", "ts_ns": 1795789861385825200, "side": "BUY", "price": 1714.09, "amount": 0.05, "fee": -0.004285225, "mid_at_fill": 1714.165, "inv_lots": 2.0}
+{"type": "mid", "ts_ns": 1795789861438813500, "mid": 1714.055}
+{"type": "submit", "ts_ns": 1795789861438813500, "side": "BUY", "price": 1712.66, "amount": 0.05, "mid": 1714.055}
+{"type": "mid", "ts_ns": 1795789862537352100, "mid": 1713.7350000000001}
+{"type": "submit", "ts_ns": 1795789862537352100, "side": "BUY", "price": 1712.42, "amount": 0.05, "mid": 1713.7350000000001}
+{"type": "submit", "ts_ns": 1795789862537352100, "side": "SELL", "price": 1713.74, "amount": 0.05, "mid": 1713.7350000000001}
+{"type": "fill", "ts_ns": 1795789863326900800, "side": "SELL", "price": 1713.74, "amount": 0.05, "fee": -0.00428435, "mid_at_fill": 1713.085, "inv_lots": 1.0}
+{"type": "mid", "ts_ns": 1795789863636092800, "mid": 1713.535}
+{"type": "submit", "ts_ns": 1795789863636092800, "side": "SELL", "price": 1713.54, "amount": 0.05, "mid": 1713.535}
+{"type": "fill", "ts_ns": 1795789864250681500, "side": "BUY", "price": 1712.42, "amount": 0.05, "fee": -0.004281050000000001, "mid_at_fill": 1712.405, "inv_lots": 2.0}
+{"type": "mid", "ts_ns": 1795789864636118300, "mid": 1712.075}
+{"type": "submit", "ts_ns": 1795789864636118300, "side": "BUY", "price": 1710.2, "amount": 0.05, "mid": 1712.075}
+{"type": "fill", "ts_ns": 1795789864899917600, "side": "BUY", "price": 1710.2, "amount": 0.05, "fee": -0.004275500000000001, "mid_at_fill": 1711.9850000000001, "inv_lots": 3.0}
+{"type": "mid", "ts_ns": 1795789865664968800, "mid": 1711.955}
+{"type": "submit", "ts_ns": 1795789865664968800, "side": "BUY", "price": 1709.64, "amount": 0.05, "mid": 1711.955}
+{"type": "submit", "ts_ns": 1795789865664968800, "side": "SELL", "price": 1711.96, "amount": 0.05, "mid": 1711.955}
+{"type": "fill", "ts_ns": 1795789865769895800, "side": "SELL", "price": 1711.96, "amount": 0.05, "fee": -0.0042799000000000005, "mid_at_fill": 1712.01, "inv_lots": 2.0}
+{"type": "mid", "ts_ns": 1795789866733688500, "mid": 1711.205}
+{"type": "submit", "ts_ns": 1795789866733688500, "side": "BUY", "price": 1709.62, "amount": 0.05, "mid": 1711.205}
+{"type": "submit", "ts_ns": 1795789866733688500, "side": "SELL", "price": 1711.21, "amount": 0.05, "mid": 1711.205}
+{"type": "fill", "ts_ns": 1795789866865668200, "side": "SELL", "price": 1711.21, "amount": 0.05, "fee": -0.004278025, "mid_at_fill": 1711.385, "inv_lots": 1.0}
+{"type": "mid", "ts_ns": 1795789867737260400, "mid": 1712.405}
+{"type": "submit", "ts_ns": 1795789867737260400, "side": "SELL", "price": 1712.41, "amount": 0.05, "mid": 1712.405}
+{"type": "mid", "ts_ns": 1795789868839246000, "mid": 1711.675}
+{"type": "submit", "ts_ns": 1795789868839246000, "side": "BUY", "price": 1711.04, "amount": 0.05, "mid": 1711.675}
+{"type": "fill", "ts_ns": 1795789869063369500, "side": "SELL", "price": 1712.41, "amount": 0.05, "fee": -0.004281025, "mid_at_fill": 1712.095, "inv_lots": 0.0}
+{"type": "mid", "ts_ns": 1795789869846799100, "mid": 1713.4850000000001}
+{"type": "submit", "ts_ns": 1795789869846799100, "side": "SELL", "price": 1713.66, "amount": 0.05, "mid": 1713.4850000000001}
+{"type": "mid", "ts_ns": 1795789870850212000, "mid": 1712.26}
+{"type": "submit", "ts_ns": 1795789870850212000, "side": "BUY", "price": 1711.81, "amount": 0.05, "mid": 1712.26}
+{"type": "mid", "ts_ns": 1795789871939469800, "mid": 1712.405}
+{"type": "submit", "ts_ns": 1795789871939469800, "side": "SELL", "price": 1712.41, "amount": 0.05, "mid": 1712.405}
+{"type": "mid", "ts_ns": 1795789873035259700, "mid": 1712.125}
+{"type": "submit", "ts_ns": 1795789873035259700, "side": "BUY", "price": 1711.86, "amount": 0.05, "mid": 1712.125}
+{"type": "fill", "ts_ns": 1795789873280713700, "side": "SELL", "price": 1712.41, "amount": 0.05, "fee": -0.004281025, "mid_at_fill": 1712.365, "inv_lots": -1.0}
+{"type": "mid", "ts_ns": 1795789874054477500, "mid": 1712.955}
+{"type": "submit", "ts_ns": 1795789874054477500, "side": "SELL", "price": 1714.61, "amount": 0.05, "mid": 1712.955}
+{"type": "fill", "ts_ns": 1795789874867523500, "side": "BUY", "price": 1711.86, "amount": 0.05, "fee": -0.00427965, "mid_at_fill": 1711.9850000000001, "inv_lots": 0.0}
+{"type": "mid", "ts_ns": 1795789875139891700, "mid": 1711.945}
+{"type": "submit", "ts_ns": 1795789875139891700, "side": "BUY", "price": 1711.94, "amount": 0.05, "mid": 1711.945}
+{"type": "mid", "ts_ns": 1795789876236020800, "mid": 1712.4950000000001}
+{"type": "submit", "ts_ns": 1795789876236020800, "side": "SELL", "price": 1712.72, "amount": 0.05, "mid": 1712.4950000000001}
+{"type": "fill", "ts_ns": 1795789876487160400, "side": "SELL", "price": 1712.72, "amount": 0.05, "fee": -0.0042818000000000005, "mid_at_fill": 1712.835, "inv_lots": -1.0}
+{"type": "mid", "ts_ns": 1795789877337169900, "mid": 1714.195}
+{"type": "submit", "ts_ns": 1795789877337169900, "side": "BUY", "price": 1714.19, "amount": 0.05, "mid": 1714.195}
+{"type": "submit", "ts_ns": 1795789877337169900, "side": "SELL", "price": 1715.48, "amount": 0.05, "mid": 1714.195}
+{"type": "fill", "ts_ns": 1795789878309313100, "side": "BUY", "price": 1714.19, "amount": 0.05, "fee": -0.004285475, "mid_at_fill": 1714.185, "inv_lots": 0.0}
+{"type": "mid", "ts_ns": 1795789878436902200, "mid": 1714.265}
+{"type": "submit", "ts_ns": 1795789878436902200, "side": "BUY", "price": 1713.94, "amount": 0.05, "mid": 1714.265}
+{"type": "fill", "ts_ns": 1795789878666247800, "side": "BUY", "price": 1713.94, "amount": 0.05, "fee": -0.004284850000000001, "mid_at_fill": 1713.925, "inv_lots": 1.0}
+{"type": "mid", "ts_ns": 1795789879534540900, "mid": 1713.825}
+{"type": "submit", "ts_ns": 1795789879534540900, "side": "BUY", "price": 1712.15, "amount": 0.05, "mid": 1713.825}
+{"type": "submit", "ts_ns": 1795789879534540900, "side": "SELL", "price": 1713.8, "amount": 0.05, "mid": 1713.825}
+{"type": "fill", "ts_ns": 1795789879706164500, "side": "SELL", "price": 1713.8, "amount": 0.05, "fee": -0.0042845, "mid_at_fill": 1713.795, "inv_lots": 0.0}
+{"type": "mid", "ts_ns": 1795789880535342300, "mid": 1714.115}
+{"type": "submit", "ts_ns": 1795789880535342300, "side": "SELL", "price": 1714.12, "amount": 0.05, "mid": 1714.115}
+{"type": "fill", "ts_ns": 1795789880688906900, "side": "SELL", "price": 1714.12, "amount": 0.05, "fee": -0.004285300000000001, "mid_at_fill": 1714.135, "inv_lots": -1.0}
+{"type": "mid", "ts_ns": 1795789881705746800, "mid": 1714.455}
+{"type": "submit", "ts_ns": 1795789881705746800, "side": "BUY", "price": 1714.45, "amount": 0.05, "mid": 1714.455}
+{"type": "submit", "ts_ns": 1795789881705746800, "side": "SELL", "price": 1715.31, "amount": 0.05, "mid": 1714.455}
+{"type": "fill", "ts_ns": 1795789881893730000, "side": "BUY", "price": 1714.45, "amount": 0.05, "fee": -0.004286125000000001, "mid_at_fill": 1713.9950000000001, "inv_lots": 0.0}
+{"type": "mid", "ts_ns": 1795789882734683100, "mid": 1714.135}
+{"type": "submit", "ts_ns": 1795789882734683100, "side": "BUY", "price": 1713.78, "amount": 0.05, "mid": 1714.135}
+{"type": "fill", "ts_ns": 1795789882918574100, "side": "BUY", "price": 1713.78, "amount": 0.05, "fee": -0.00428445, "mid_at_fill": 1713.755, "inv_lots": 1.0}
+{"type": "mid", "ts_ns": 1795789883734817100, "mid": 1714.305}
+{"type": "submit", "ts_ns": 1795789883734817100, "side": "BUY", "price": 1713.35, "amount": 0.05, "mid": 1714.305}
+{"type": "submit", "ts_ns": 1795789883734817100, "side": "SELL", "price": 1714.31, "amount": 0.05, "mid": 1714.305}
+{"type": "fill", "ts_ns": 1795789883848188000, "side": "SELL", "price": 1714.31, "amount": 0.05, "fee": -0.004285775, "mid_at_fill": 1714.345, "inv_lots": 0.0}
+{"type": "mid", "ts_ns": 1795789884834018100, "mid": 1713.605}
+{"type": "submit", "ts_ns": 1795789884834018100, "side": "SELL", "price": 1713.61, "amount": 0.05, "mid": 1713.605}
+{"type": "fill", "ts_ns": 1795789885478166300, "side": "SELL", "price": 1713.61, "amount": 0.05, "fee": -0.0042840249999999995, "mid_at_fill": 1713.955, "inv_lots": -1.0}
+{"type": "mid", "ts_ns": 1795789885935021400, "mid": 1714.115}
+{"type": "submit", "ts_ns": 1795789885935021400, "side": "BUY", "price": 1714.11, "amount": 0.05, "mid": 1714.115}
+{"type": "submit", "ts_ns": 1795789885935021400, "side": "SELL", "price": 1715.72, "amount": 0.05, "mid": 1714.115}
+{"type": "fill", "ts_ns": 1795789886054238100, "side": "BUY", "price": 1714.11, "amount": 0.05, "fee": -0.004285275000000001, "mid_at_fill": 1713.655, "inv_lots": 0.0}
+{"type": "mid", "ts_ns": 1795789887033733600, "mid": 1712.645}
+{"type": "submit", "ts_ns": 1795789887033733600, "side": "BUY", "price": 1712.27, "amount": 0.05, "mid": 1712.645}
+{"type": "fill", "ts_ns": 1795789887480036500, "side": "BUY", "price": 1712.27, "amount": 0.05, "fee": -0.004280675, "mid_at_fill": 1712.405, "inv_lots": 1.0}
+{"type": "mid", "ts_ns": 1795789888034524500, "mid": 1712.105}
+{"type": "submit", "ts_ns": 1795789888034524500, "side": "BUY", "price": 1710.46, "amount": 0.05, "mid": 1712.105}
+{"type": "submit", "ts_ns": 1795789888034524500, "side": "SELL", "price": 1712.11, "amount": 0.05, "mid": 1712.105}
+{"type": "fill", "ts_ns": 1795789888198657600, "side": "SELL", "price": 1712.11, "amount": 0.05, "fee": -0.004280275, "mid_at_fill": 1712.105, "inv_lots": 0.0}
+{"type": "mid", "ts_ns": 1795789889034687100, "mid": 1711.045}
+{"type": "submit", "ts_ns": 1795789889034687100, "side": "SELL", "price": 1711.05, "amount": 0.05, "mid": 1711.045}
+{"type": "mid", "ts_ns": 1795789890135294800, "mid": 1711.045}
+{"type": "submit", "ts_ns": 1795789890135294800, "side": "BUY", "price": 1710.83, "amount": 0.05, "mid": 1711.045}
+{"type": "fill", "ts_ns": 1795789890440873100, "side": "SELL", "price": 1711.05, "amount": 0.05, "fee": -0.004277625, "mid_at_fill": 1711.045, "inv_lots": -1.0}
+{"type": "mid", "ts_ns": 1795789891235859900, "mid": 1710.805}
+{"type": "submit", "ts_ns": 1795789891235859900, "side": "BUY", "price": 1710.8, "amount": 0.05, "mid": 1710.805}
+{"type": "submit", "ts_ns": 1795789891235859900, "side": "SELL", "price": 1712.15, "amount": 0.05, "mid": 1710.805}
+{"type": "fill", "ts_ns": 1795789892003797500, "side": "BUY", "price": 1710.8, "amount": 0.05, "fee": -0.004277, "mid_at_fill": 1710.935, "inv_lots": 0.0}
+{"type": "mid", "ts_ns": 1795789892334304600, "mid": 1709.955}
+{"type": "submit", "ts_ns": 1795789892334304600, "side": "BUY", "price": 1709.67, "amount": 0.05, "mid": 1709.955}
+{"type": "fill", "ts_ns": 1795789892752482700, "side": "BUY", "price": 1709.67, "amount": 0.05, "fee": -0.004274175000000001, "mid_at_fill": 1709.655, "inv_lots": 1.0}
+{"type": "mid", "ts_ns": 1795789893434515300, "mid": 1710.365}
+{"type": "submit", "ts_ns": 1795789893434515300, "side": "BUY", "price": 1709.05, "amount": 0.05, "mid": 1710.365}
+{"type": "submit", "ts_ns": 1795789893434515300, "side": "SELL", "price": 1710.37, "amount": 0.05, "mid": 1710.365}
+{"type": "fill", "ts_ns": 1795789893883331000, "side": "SELL", "price": 1710.37, "amount": 0.05, "fee": -0.004275925, "mid_at_fill": 1710.365, "inv_lots": 0.0}
+{"type": "mid", "ts_ns": 1795789894534958500, "mid": 1710.595}
+{"type": "submit", "ts_ns": 1795789894534958500, "side": "SELL", "price": 1710.6, "amount": 0.05, "mid": 1710.595}
+{"type": "fill", "ts_ns": 1795789894954319800, "side": "SELL", "price": 1710.6, "amount": 0.05, "fee": -0.0042765, "mid_at_fill": 1710.435, "inv_lots": -1.0}
+{"type": "mid", "ts_ns": 1795789895638589100, "mid": 1710.305}
+{"type": "submit", "ts_ns": 1795789895638589100, "side": "BUY", "price": 1710.3, "amount": 0.05, "mid": 1710.305}
+{"type": "submit", "ts_ns": 1795789895638589100, "side": "SELL", "price": 1712.01, "amount": 0.05, "mid": 1710.305}
+{"type": "fill", "ts_ns": 1795789895886177800, "side": "BUY", "price": 1710.3, "amount": 0.05, "fee": -0.004275750000000001, "mid_at_fill": 1710.305, "inv_lots": 0.0}
+{"type": "mid", "ts_ns": 1795789896663880800, "mid": 1709.935}
+{"type": "submit", "ts_ns": 1795789896663880800, "side": "BUY", "price": 1709.93, "amount": 0.05, "mid": 1709.935}
+{"type": "mid", "ts_ns": 1795789897750992600, "mid": 1710.195}
+{"type": "submit", "ts_ns": 1795789897750992600, "side": "SELL", "price": 1710.42, "amount": 0.05, "mid": 1710.195}
+{"type": "mid", "ts_ns": 1795789898841085000, "mid": 1710.085}
+{"type": "submit", "ts_ns": 1795789898841085000, "side": "BUY", "price": 1709.9, "amount": 0.05, "mid": 1710.085}
+{"type": "fill", "ts_ns": 1795789899425970500, "side": "BUY", "price": 1709.9, "amount": 0.05, "fee": -0.004274750000000001, "mid_at_fill": 1709.915, "inv_lots": 1.0}
+{"type": "mid", "ts_ns": 1795789899933146000, "mid": 1709.7450000000001}
+{"type": "submit", "ts_ns": 1795789899933146000, "side": "BUY", "price": 1707.73, "amount": 0.05, "mid": 1709.7450000000001}
+{"type": "submit", "ts_ns": 1795789899933146000, "side": "SELL", "price": 1709.75, "amount": 0.05, "mid": 1709.7450000000001}
+{"type": "fill", "ts_ns": 1795789900064207400, "side": "SELL", "price": 1709.75, "amount": 0.05, "fee": -0.004274375, "mid_at_fill": 1709.755, "inv_lots": 0.0}
+{"type": "mid", "ts_ns": 1795789900952309500, "mid": 1710.405}
+{"type": "submit", "ts_ns": 1795789900952309500, "side": "SELL", "price": 1710.42, "amount": 0.05, "mid": 1710.405}
+{"type": "fill", "ts_ns": 1795789901095772200, "side": "SELL", "price": 1710.42, "amount": 0.05, "fee": -0.004276050000000001, "mid_at_fill": 1710.4850000000001, "inv_lots": -1.0}
+{"type": "mid", "ts_ns": 1795789902062525300, "mid": 1711.525}
+{"type": "submit", "ts_ns": 1795789902062525300, "side": "BUY", "price": 1711.52, "amount": 0.05, "mid": 1711.525}
+{"type": "submit", "ts_ns": 1795789902062525300, "side": "SELL", "price": 1713.86, "amount": 0.05, "mid": 1711.525}
+{"type": "fill", "ts_ns": 1795789902226454800, "side": "BUY", "price": 1711.52, "amount": 0.05, "fee": -0.0042788, "mid_at_fill": 1711.365, "inv_lots": 0.0}
+{"type": "mid", "ts_ns": 1795789903133643100, "mid": 1711.695}
+{"type": "submit", "ts_ns": 1795789903133643100, "side": "BUY", "price": 1711.37, "amount": 0.05, "mid": 1711.695}
+{"type": "mid", "ts_ns": 1795789904140459500, "mid": 1711.4950000000001}
+{"type": "submit", "ts_ns": 1795789904140459500, "side": "BUY", "price": 1711.15, "amount": 0.05, "mid": 1711.4950000000001}
+{"type": "submit", "ts_ns": 1795789904140459500, "side": "SELL", "price": 1711.5, "amount": 0.05, "mid": 1711.4950000000001}
+{"type": "fill", "ts_ns": 1795789904406095500, "side": "BUY", "price": 1711.15, "amount": 0.05, "fee": -0.004277875, "mid_at_fill": 1711.2250000000001, "inv_lots": 1.0}
+{"type": "mid", "ts_ns": 1795789905232695900, "mid": 1709.9650000000001}
+{"type": "submit", "ts_ns": 1795789905232695900, "side": "BUY", "price": 1707.71, "amount": 0.05, "mid": 1709.9650000000001}
+{"type": "mid", "ts_ns": 1795789906333271000, "mid": 1709.895}
+{"type": "submit", "ts_ns": 1795789906333271000, "side": "SELL", "price": 1709.9, "amount": 0.05, "mid": 1709.895}
+{"type": "fill", "ts_ns": 1795789906866138000, "side": "SELL", "price": 1709.9, "amount": 0.05, "fee": -0.004274750000000001, "mid_at_fill": 1709.895, "inv_lots": 0.0}
+{"type": "mid", "ts_ns": 1795789907335963700, "mid": 1711.105}
+{"type": "submit", "ts_ns": 1795789907335963700, "side": "BUY", "price": 1711.1, "amount": 0.05, "mid": 1711.105}
+{"type": "submit", "ts_ns": 1795789907335963700, "side": "SELL", "price": 1711.24, "amount": 0.05, "mid": 1711.105}
+{"type": "fill", "ts_ns": 1795789907639453300, "side": "SELL", "price": 1711.24, "amount": 0.05, "fee": -0.0042781, "mid_at_fill": 1711.2250000000001, "inv_lots": -1.0}
+{"type": "mid", "ts_ns": 1795789908338265200, "mid": 1711.065}
+{"type": "submit", "ts_ns": 1795789908338265200, "side": "BUY", "price": 1711.06, "amount": 0.05, "mid": 1711.065}
+{"type": "submit", "ts_ns": 1795789908338265200, "side": "SELL", "price": 1713.13, "amount": 0.05, "mid": 1711.065}
+{"type": "mid", "ts_ns": 1795789909434435800, "mid": 1711.755}
+{"type": "submit", "ts_ns": 1795789909434435800, "side": "SELL", "price": 1714.01, "amount": 0.05, "mid": 1711.755}
+{"type": "mid", "ts_ns": 1795789910443604900, "mid": 1712.205}
+{"type": "submit", "ts_ns": 1795789910443604900, "side": "BUY", "price": 1712.2, "amount": 0.05, "mid": 1712.205}
+{"type": "submit", "ts_ns": 1795789910443604900, "side": "SELL", "price": 1714.77, "amount": 0.05, "mid": 1712.205}
+{"type": "fill", "ts_ns": 1795789911288386900, "side": "BUY", "price": 1712.2, "amount": 0.05, "fee": -0.0042805000000000005, "mid_at_fill": 1712.285, "inv_lots": 0.0}
+{"type": "mid", "ts_ns": 1795789911535552100, "mid": 1712.255}
+{"type": "submit", "ts_ns": 1795789911535552100, "side": "BUY", "price": 1712.25, "amount": 0.05, "mid": 1712.255}
+{"type": "fill", "ts_ns": 1795789911635703000, "side": "BUY", "price": 1712.25, "amount": 0.05, "fee": -0.004280625000000001, "mid_at_fill": 1711.9750000000001, "inv_lots": 1.0}
+{"type": "mid", "ts_ns": 1795789912542815000, "mid": 1711.955}
+{"type": "submit", "ts_ns": 1795789912542815000, "side": "BUY", "price": 1709.69, "amount": 0.05, "mid": 1711.955}
+{"type": "submit", "ts_ns": 1795789912542815000, "side": "SELL", "price": 1711.96, "amount": 0.05, "mid": 1711.955}
+{"type": "fill", "ts_ns": 1795789912839975300, "side": "SELL", "price": 1711.96, "amount": 0.05, "fee": -0.0042799000000000005, "mid_at_fill": 1711.955, "inv_lots": 0.0}
+{"type": "mid", "ts_ns": 1795789913633819900, "mid": 1712.675}
+{"type": "submit", "ts_ns": 1795789913633819900, "side": "SELL", "price": 1712.68, "amount": 0.05, "mid": 1712.675}
+{"type": "fill", "ts_ns": 1795789913806206100, "side": "SELL", "price": 1712.68, "amount": 0.05, "fee": -0.0042817, "mid_at_fill": 1712.675, "inv_lots": -1.0}
+{"type": "mid", "ts_ns": 1795789914734198100, "mid": 1712.505}
+{"type": "mid", "ts_ns": 1795789915737856700, "mid": 1711.9750000000001}
+{"type": "mid", "ts_ns": 1795789916748735700, "mid": 1712.155}
+{"type": "mid", "ts_ns": 1795789917942532100, "mid": 1711.845}
+{"type": "mid", "ts_ns": 1795789919004892700, "mid": 1712.355}
+{"type": "mid", "ts_ns": 1795789920049568600, "mid": 1712.095}
+{"type": "mid", "ts_ns": 1795789921132844400, "mid": 1712.355}
+{"type": "mid", "ts_ns": 1795789922133337800, "mid": 1712.185}
+{"type": "mid", "ts_ns": 1795789923137179000, "mid": 1712.945}
+{"type": "mid", "ts_ns": 1795789924232294200, "mid": 1712.555}
+{"type": "mid", "ts_ns": 1795789925233811200, "mid": 1712.335}
+{"type": "mid", "ts_ns": 1795789926331886600, "mid": 1712.275}
+{"type": "mid", "ts_ns": 1795789927334783000, "mid": 1711.525}
+{"type": "mid", "ts_ns": 1795789928337204900, "mid": 1711.295}
+{"type": "mid", "ts_ns": 1795789929432395600, "mid": 1711.005}
+{"type": "mid", "ts_ns": 1795789930432949100, "mid": 1711.075}
+{"type": "mid", "ts_ns": 1795789931437326300, "mid": 1710.355}
+{"type": "mid", "ts_ns": 1795789932531651000, "mid": 1710.775}
+{"type": "mid", "ts_ns": 1795789933534742900, "mid": 1710.145}
+{"type": "mid", "ts_ns": 1795789934535224000, "mid": 1710.635}
+{"type": "mid", "ts_ns": 1795789935535282800, "mid": 1710.385}
+{"type": "mid", "ts_ns": 1795789936633337200, "mid": 1709.405}
+{"type": "mid", "ts_ns": 1795789937731017000, "mid": 1709.375}
+{"type": "mid", "ts_ns": 1795789938732543000, "mid": 1708.2350000000001}
+{"type": "mid", "ts_ns": 1795789939733404800, "mid": 1708.385}
+{"type": "mid", "ts_ns": 1795789940831267700, "mid": 1709.775}
+{"type": "mid", "ts_ns": 1795789941930933700, "mid": 1710.555}
+{"type": "mid", "ts_ns": 1795789942933099300, "mid": 1710.595}
+{"type": "mid", "ts_ns": 1795789944031398600, "mid": 1711.2350000000001}
+{"type": "mid", "ts_ns": 1795789945035100200, "mid": 1711.305}
+{"type": "mid", "ts_ns": 1795789946131291700, "mid": 1711.4750000000001}

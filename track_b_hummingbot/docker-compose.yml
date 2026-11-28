@@ -23,8 +23,9 @@ services:
       - ./hb-files/logs:/home/hummingbot/logs
       - ./hb-files/data:/home/hummingbot/data
       - ./hb-files/certs:/home/hummingbot/certs
-      # mount our A-S strategy straight into the scripts directory (read-only)
+      # mount our A-S and GLFT strategies straight into the scripts directory (read-only)
       - ./as_market_making.py:/home/hummingbot/scripts/as_market_making.py:ro
+      - ./glft_market_making.py:/home/hummingbot/scripts/glft_market_making.py:ro
     environment:
       - CONFIG_PASSWORD=${HB_PASSWORD:-}
     logging:

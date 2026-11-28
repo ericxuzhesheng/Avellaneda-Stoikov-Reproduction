@@ -70,7 +70,7 @@
 \setcounter{page}{1}
 \section*{摘要}
 \addcontentsline{toc}{section}{摘要}
-\noindent\textbf{本轮补充。}中国市场主样本为 510300.SH 的分钟行情。新增实验使用前 20 个交易日校准并冻结波动率，在 2023 年 2 月 8 日至 2026 年 6 月 29 日检验成交条件、交易费用与库存风险。库存偏斜降低了模型库存波动，但本轮各情景的平均净盈亏为负。分钟 OHLC 不含 Level2 队列，不能证明真实成交。下述三轨道材料作为历史框架实验保留，其加密货币市场、样本与本轮中国 ETF 代理不同；本轮未重新运行 Docker 或真实盘口回放。
+\noindent\textbf{本轮补充。}中国市场主样本为 510300.SH 的分钟行情。冻结校准实验使用前 20 个交易日估计并冻结波动率，在 2023 年 2 月 8 日至 2026 年 6 月 29 日检验成交条件、交易费用与库存风险；库存偏斜降低了模型库存波动，但 72 组情景平均净盈亏均为负。针对“为何原版 A--S 在 510300.SH 分钟口径下系统性亏损”，本文在第~\ref{sec:glft_l2} 节拆解费率倒挂、OHLC 逆向选择与制度错配三项根因，并在独立轨道上接入 \textbf{Tardis.dev 全量多档 L2 订单簿}（Binance USD-M 永续 BTCUSDT 2 小时 217 万条与 ETHUSDT 1 小时 577 万条事件），补齐 $(A,k,\sigma)$ 经验校准、GLFT 稳态解、微价格/OBI/OFI/TFI 修正、非对称撤单节流、1s/5s/30s markout 精确损益归因，以及免 Docker 的原生实时 WebSocket L2 纸面做市与成交率对账。加密货币全量 L2 轨道与 510300.SH 中国 ETF 代理市场、样本不同，二者分轨报告。
 
 \medskip
 本报告复现做市领域的经典论文 Avellaneda \& Stoikov (2008)。该文在\textbf{布朗运动中价}与
@@ -292,7 +292,7 @@ $123$--$146$）上分别运行库存与对称两策略（\texttt{run\_real\_wind
 \section{Track B：Hummingbot 策略模型}
 \label{sec:trackB}
 本文将 A--S 策略表达为 \texttt{Hummingbot} v2 脚本（\texttt{as\_market\_making.py}：基于
-\texttt{ScriptStrategyBase} 与 \texttt{OrderCandidate}，显式实现式~\eqref{eq:reservation} 与
+\texttt{StrategyV2Base}、\texttt{StrategyV2ConfigBase} 与 \texttt{OrderCandidate}，显式实现式~\eqref{eq:reservation} 与
 \eqref{eq:spread}，可直接载入真实 Hummingbot 运行）。由于完整 Hummingbot 运行时在本机安装受阻，
 本文提供\textbf{离线复现}（\texttt{run\_hummingbot\_sim.py}）：复用同一套 A--S 数学实现，但按
 Hummingbot 的 \texttt{order\_refresh\_time} \textbf{粗刷新节奏}运行——行情仍在精细时钟上成交，
@@ -388,20 +388,92 @@ E_t=B_t+q_tS_t-F_t
 \subsection{六项结果的联合解释}
 在统一60秒事件流中，库存策略终端PnL为3.425，对称基准为23.377；但权益标准差由9.409降至1.585，库存标准差由10.706降至2.137，最大绝对库存由25降至7。成交数为1008对1044，仅减少3.4\%。因此风险下降并非通过停止交易获得，而是来自报价中心对成交方向的选择。
 
-基准在单条路径上赚得更多，同时承担约5倍库存波动和3.6倍最大仓位。该结果不能表述为库存策略“利润更优”，但能够支持论文的核心风险控制结论。后续应在多随机种子上报告PnL差、库存风险差及其置信区间，并把PnL拆分为实现价差、库存盯市、手续费和成交后价格漂移。
+基准在单条路径上赚得更多，同时承担约5倍库存波动和3.6倍最大仓位。该结果不能表述为库存策略“利润更优”，但能够支持论文的核心风险控制结论。下文第~\ref{sec:glft_l2} 节在真实全量 L2 数据上进一步落实 GLFT 扩展与逐笔损益归因。
+
+\section{从分钟代理到全量 L2：错配归因与四层扩展实证}
+\label{sec:glft_l2}
+
+\subsection{为何原版 A--S 在 510300.SH 分钟口径下全情景亏损}
+第~\ref{sec:executionvalidation} 节在 510300.SH 1 分钟 OHLC 上全部 72 组情景录得负均值盈亏，根源不在代码缺陷，而是模型假设、数据粒度与市场制度三者错配：
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item \textbf{费率与价差倒挂}：510300.SH 最小变动价位为 $0.001$ 元（按约 $5$ 元计，$1\text{ tick}\approx 2\text{ bp}$），盘口价差长期贴在 $1\text{ tick}$；单边被动挂单仅捕获半价差约 $1\text{ bp}$，而检验引入 $3\text{ bp}/10\text{ bp}$ 单边费用，数学期望必然为负。实盘做市商普遍依赖极低费率或交易所 Maker 返佣（rebate）。
+\item \textbf{分钟 OHLC 放大逆向选择}：A--S 依赖真实 L2/L3 盘口队列与到达强度 $\lambda(\delta)=Ae^{-k\delta}$；分钟 bar 触价/穿透无法模拟排队，反而偏向在价格单向穿越报价时被动成交，因此即使零费率亦易录得负均值。
+\item \textbf{制度与模型假设错配}：A 股 ETF 普通账户受 T+1 与券源约束，无法无摩擦双边回转；原版 A--S 假设价格无漂移、无订单流毒性过滤、无离散 tick 与硬库存上限，直接套用于带趋势的真实序列极易被逆向流击穿。
+\end{enumerate}
+
+\subsection{第 2--4 层扩展设计：Tardis 全量 L2、GLFT 与精确归因}
+参考 \texttt{nkaz001/hftbacktest} 与 \texttt{Hummingbot} v2 开源做市实践，本仓库在独立加密货币全量 L2 轨道上落地第 2--4 层扩展：
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item \textbf{真实多档 L2 数据与录制（第 2 层）}：\texttt{download\_tardis\_l2.py} 流式解析 Tardis.dev 每月 1 日免费的 \texttt{binance-futures} 全量 \texttt{incremental\_book\_L2 + trades}，严格按先成交后深度排序并处理快照清簿事件，同时兼容 \texttt{record\_binance\_l2.py}（基于 \texttt{data-api.binance.vision} / \texttt{data-stream.binance.vision} 实测录制 2000 档快照、100ms 深度增量与逐笔成交并转 \texttt{.npz} 回放）。
+\item \textbf{滚动经验校准与 GLFT 扩展（第 2--3 层）}：\texttt{src/glft\_model.py} 以累积深度命中计数与对数线性 OLS 拟合 $\lambda(\delta)=Ae^{-k\delta}$ 并计算高频实现波动率 $\sigma$；在 \texttt{run\_glft\_hft.py} 中采用 GLFT~(2013) 稳态渐近解 $(c_1,c_2)$ 与硬库存上限消除尾盘 $(T-t)\to 0$ 边界效应，叠加按波动率归一化的微价格/5 档 OBI/Level-1 OFI/成交不平衡（TFI）公允价修正、毒性加宽、费率感知最小盈利价差下限，以及\textbf{非对称撤单迟滞}（报价偏向逆向风险时立即撤回，仅对被动加价施加迟滞与最小挂单时长以控报撤比 OTR）。
+\item \textbf{逐笔 Markout、免 Docker 实时模拟盘与精确归因（第 4 层）}：\texttt{src/pnl\_attribution.py} 以成交前参考中价计算被动价差捕获，强制满足恒等式（浮点残差 $<10^{-14}$）：
+\[
+\text{Net PnL} \equiv \text{Spread Capture} + \text{Markout}_{30\text{s}} + \text{Residual Inventory MTM} - \text{Fees},
+\]
+除提供 \texttt{Hummingbot} v2 脚本（\texttt{glft\_market\_making.py}）外，另实现免 Docker 的原生实时 L2 纸面做市接口 \texttt{run\_live\_glft\_paper.py}（直连 \texttt{data-stream.binance.vision} 维护 2000 档实时盘口、显式 100~ms 延迟与队列消耗撮合，输出同构遥测 JSONL 并调用 \texttt{reconcile\_live\_vs\_replay.py} 完成 1s/5s/30s markout 归因与回放--实时成交率核对）。
+\end{itemize}
+
+\subsection{真实 Tardis 全量 L2 消融、费率敏感性与节奏对账}
+在 \texttt{hftbacktest} 2.4（10~ms 进场/回报延迟、\texttt{power\_prob\_queue\_model(3.0)} 概率队列模型、GTX 只做 Maker）上检验两份真实全量 L2 样本：
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item \textbf{BTCUSDT 2020-02-01 00:00--02:00 UTC}（2,168,509 条事件，7,196 秒，单笔 $0.01\text{ BTC}$）：经验校准 $\sigma=10.894\text{ tick}/\sqrt{\text{s}}$，$A=0.424/\text{s}$，$k=0.1239/\text{tick}$，$R^2=0.997$。
+\item \textbf{ETHUSDT 2024-05-01 00:00--01:00 UTC}（5,770,653 条事件，3,599 秒，单边下跌 $-48.7\text{ bps}$，单笔 $0.1\text{ ETH}$）：经验校准 $\sigma=35.113\text{ tick}/\sqrt{\text{s}}$，$A=0.863/\text{s}$，$k=0.0312/\text{tick}$，$R^2=0.946$。
+\end{enumerate}
+
+\begin{table}[H]
+\centering\small
+\caption{真实 Tardis 全量 L2 四档消融与损益归因（$-0.5\text{ bp}$ Maker 返佣，10~ms 延迟，单位：USDT）}
+\label{tab:glft_ablation}
+\begin{tabular}{llrrrrrrr}
+\toprule
+标的 & 变体 & 净 PnL & 库存 std & 成交数 & OTR & 价差捕获 & 5s Markout & 费率/返佣 \\
+\midrule
+BTCUSDT & \texttt{symmetric} & $+3.82$ & 10.16 & 1,044 & 51.9 & $+9.78$ & $-17.65$ & $-4.91$ \\
+(2h L2) & \texttt{as\_naive} & $-1.05$ & 0.79 & 566 & 100.8 & $+6.30$ & $-10.61$ & $-2.66$ \\
+        & \texttt{glft\_calibrated} & $-0.59$ & 0.74 & 1,361 & 42.4 & $+9.30$ & $-16.16$ & $-6.40$ \\
+        & \texttt{glft\_micro\_guarded} & $\mathbf{+2.00}$ & $\mathbf{1.06}$ & 1,515 & $\mathbf{24.2}$ & $+4.62$ & $\mathbf{-10.07}$ & $-7.12$ \\
+\midrule
+ETHUSDT & \texttt{symmetric} & $-7.07$ & 7.96 & 186 & 54.9 & $+9.22$ & $-12.60$ & $-2.79$ \\
+(1h L2) & \texttt{as\_naive} & $-23.28$ & 1.70 & 2,266 & 5.2 & $+39.14$ & $-99.50$ & $-34.03$ \\
+        & \texttt{glft\_calibrated} & $-2.63$ & 0.27 & 344 & 33.6 & $+9.04$ & $-17.67$ & $-5.17$ \\
+        & \texttt{glft\_micro\_guarded} & $\mathbf{-0.84}$ & $\mathbf{0.24}$ & 210 & 122.0 & $+6.89$ & $\mathbf{-11.47}$ & $-3.15$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{费率档位敏感性与第 4 层节奏对账（BTCUSDT 2h 全量 L2，\texttt{glft\_micro\_guarded}）}
+\label{tab:glft_fee_recon}
+\begin{tabular}{lrrrrrr}
+\toprule
+情景 / 对比项 & 刷新/延迟 & 净 PnL & 成交数 & 成交率 & OTR & 30s Markout \\
+\midrule
+$-0.5\text{ bp}$ Maker 返佣（概率队列） & 100ms / 10ms & $+2.00$ & 1,515 & 4.13\% & 24.2 & $-9.15$ \\
+$0\text{ bp}$ VIP 零费率（概率队列） & 100ms / 10ms & $-5.12$ & 1,515 & 4.13\% & 24.2 & $-9.15$ \\
+$+2.0\text{ bp}$ 普通 Maker（概率队列） & 100ms / 10ms & $-7.33$ & 359 & 1.15\% & 86.9 & $-3.00$ \\
+Hummingbot 1s 节奏同源对账（$-0.5\text{ bp}$） & 1000ms / 100ms & $-0.92$ & 1,074 & 13.18\% & 7.6 & $-11.48$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{fig10_glft_l2_attribution.pdf}
+\caption{真实 Tardis 全量 L2 实证：左为 BTCUSDT/ETHUSDT 四档消融净盈亏；中为 BTCUSDT 三档费率下的逐笔损益归因；右为 BTCUSDT 库存路径对照。}
+\label{fig:glft_l2}
+\end{figure}
+
+表~\ref{tab:glft_ablation}--\ref{tab:glft_fee_recon} 与图~\ref{fig:glft_l2} 印证了三点核心机制：(i) 在 BTCUSDT 2 小时真实 L2 上，\texttt{glft\_micro\_guarded} 相比朴素 A--S 扭亏为盈（$+2.00$ vs.\ $-1.05\text{ USDT}$），库存标准差仅为对称基准的约 $1/10$，OTR 由 $100.8$ 降至 $24.2$；在单边急跌 $-48.7\text{ bps}$ 的 ETHUSDT 高波窗口中，其相对朴素 A--S 减亏 $96.4\%$（$-0.84$ vs.\ $-23.28\text{ USDT}$）。(ii) 费率档位具决定性影响：同一策略在 $-0.5\text{ bp}$ 返佣下净赚 $+2.00\text{ USDT}$，切换至 $0\text{ bp}$ 与 $+2.0\text{ bp}$ 后分别转为 $-5.12$ 与 $-7.33\text{ USDT}$。(iii) 将刷新与延迟放宽至 Hummingbot 秒级口径（1000~ms 刷新、100~ms 网络延迟、2~s 最小挂单时长）后，虽然单笔挂单成交率由 $4.13\%$ 升至 $13.18\%$、OTR 降至 $7.6$，但陈旧报价遭遇更强逆向选择（30s markout 由 $-9.15$ 恶化至 $-11.48\text{ USDT}$），净盈亏由 $+2.00$ 转为 $-0.92\text{ USDT}$。
+
+\paragraph{免 Docker 原生实时 L2 纸面做市与回放成交率核对。}通过 \texttt{run\_live\_glft\_paper.py} 直连 Binance 实时 WebSocket L2（\texttt{spot-vision} ETHUSDT，2000 档初始快照 $+$ 1,202 条 100~ms 盘口增量 $+$ 5,569 笔逐笔成交，90 秒主动报价 $+$ 32 秒 30s markout 观测尾窗，单笔 $0.05\text{ ETH}$，1~s 刷新、100~ms 延迟、最大半价差上限 4~tick、$-0.5\text{ bp}$ 返佣），实测提交 119 笔限价单、撤单 49 笔、被动成交 69 笔（期末净库存 $-1$ 手，成交名义额 $5,911.81\text{ USDT}$）。精确归因结果（\texttt{results/track\_b\_live\_glft\_reconciliation.json}，恒等式误差 $0.0$）为：价差捕获 $+0.073\text{ USDT}$（$+0.12\text{ bps}$），1s/5s/30s markout 分别为 $-0.990/-1.052/-0.258\text{ USDT}$（呈现典型短窗逆向冲击后部分回吐特征），残余库存盯市 $-0.587\text{ USDT}$，返佣 $+0.296\text{ USDT}$，净盈亏 $-0.476\text{ USDT}$（$-0.81\text{ bps}$）。与 ETHUSDT 历史 L2 无上限 GLFT 100~ms 回放相比，实时紧挂单（半价差上限 4~tick）将单笔成交率由 $0.82\%$ 推高至 $57.98\%$（OTR 由 $122.0$ 降至 $1.72$），但也把 1s/5s 逆向选择成本放大至 $-1.67/-1.78\text{ bps}$；脚本支持通过 \texttt{-{}-duration 86400} 等参数直接开展跨天无人值守纸面运行。
 
 \section{局限与展望}
 \label{sec:limit}
 \begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
-\item \textbf{Track~0 的 $\gamma=0.5$ 极端情形}：在最高风险厌恶下，离散时间步长与负半距处对成交概率的
-截断，使库存盈亏被压得低于原文，属模型最敏感的边界，定性结论仍成立。
-\item \textbf{Track~A 真实数据}：已接入真实 Binance 行情并复现核心结论；但公共归档为 BBO-only（队列
-近似），且样本为 4 个 1 小时窗口，统计量仍有限，可扩展至更多日 / 更长窗口。
-\item \textbf{Track~B 真实运行}：已在本地 Docker 中\textbf{实际跑通} Hummingbot 纸面交易（含将策略
-移植到 v2 \texttt{StrategyV2Base} API），复现了库存控制效应；但样本仅约 9 分钟、十余笔成交，延长运行
-可得更平滑的统计。
-\item \textbf{工程框架的定量偏离}：Track~A/B 的绝对数值应以 Track~0 为准；其价值在于在真实约束（真实
-行情、队列、延迟、刷新节奏）下检验结论的稳健性。后续可以 GLFT 实用变体在线标定 $A,k,\sigma$。
+\item \textbf{Track~0 的 $\gamma=0.5$ 极端情形}：在最高风险厌恶下，离散时间步长与负半距处对成交概率的截断使库存盈亏偏低于原文，属模型最敏感的边界，定性结论仍成立。
+\item \textbf{510300.SH 中国 ETF 代理边界}：1 分钟 OHLC 不含 Level2 队列，且 A 股 ETF 受 T+1、券源与 $1\text{ tick}\approx 2\text{ bp}$ 最小价差限制，仅作为中国市场尺度与风险控制代理，不构成盈利结论。
+\item \textbf{全量 L2 样本时长与跨日稳健性}：第~\ref{sec:glft_l2} 节已补齐 Tardis 全量多档 L2、在线 $(A,k,\sigma)$ 校准、GLFT+微结构与逐笔 markout 归因，并实测跑通 \texttt{record\_binance\_l2.py} 实时 L2 录制与免 Docker 原生实时纸面做市 \texttt{run\_live\_glft\_paper.py}；当前公开免费 Tardis 样本为单日 1--2 小时切片、实时纸面验证为 2 分钟短窗，跨周多行情体制与小资金实盘稳定性仍需通过延长 \texttt{-{}-duration} 做长周期累计检验。
 \end{enumerate}
 
 % =========================== 参考文献 ===========================

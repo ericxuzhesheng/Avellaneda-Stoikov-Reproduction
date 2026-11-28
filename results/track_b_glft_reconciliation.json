@@ -1,0 +1,145 @@
+{
+  "feed": {
+    "path": "track_a_hftbacktest/BTCUSDT-tardis-2020-02-01_h0-2.npz",
+    "duration_seconds": 7196.0,
+    "meta": {
+      "exchange": "binance-futures",
+      "symbol": "BTCUSDT",
+      "date": "2020-02-01",
+      "start_hour": 0.0,
+      "end_hour": 2.0,
+      "duration_seconds": 7197.501,
+      "n_events": 2168509,
+      "n_trades": 20031,
+      "n_depth_events": 2123838,
+      "tick_size": 0.1,
+      "lot_size": 0.001,
+      "price_min": 7907.0,
+      "price_max": 10820.0,
+      "feed_type": "full_l2",
+      "source": "tardis.dev binance-futures (trades + incremental_book_L2, full multi-level L2)"
+    }
+  },
+  "hummingbot_cadence_config": {
+    "order_refresh_ms": 1000.0,
+    "latency_ms": 100.0,
+    "min_order_lifetime_ms": 2000.0,
+    "maker_fee_bps": -0.5
+  },
+  "hummingbot_cadence_metrics": {
+    "variant": "hummingbot_1s_cadence_glft",
+    "queue_model": "prob_queue",
+    "maker_fee_bps": -0.5,
+    "latency_ms": 100.0,
+    "final_pnl": -0.9174025999996847,
+    "equity_std": 0.2869440107240634,
+    "max_drawdown": -1.1602892499997255,
+    "position_std_lots": 1.032049392867606,
+    "position_absmax_lots": 4.000000000000001,
+    "n_trades_engine": 1074,
+    "n_fills_logged": 1074,
+    "n_submitted": 8150,
+    "n_canceled": 6984,
+    "fill_rate": 0.13177914110429448,
+    "order_to_trade_ratio": 7.588454376163873,
+    "cancel_to_submit_ratio": 0.8569325153374233,
+    "avg_calibrated_sigma_ticks": 7.302767090369349,
+    "avg_calibrated_A": 1.4249751115250573,
+    "avg_calibrated_k_ticks": 0.12241505557302709,
+    "attribution": {
+      "n_fills": 1074,
+      "notional_traded": 100931.948,
+      "gross_trading_pnl": -5.963999999999672,
+      "spread_capture": 4.558000000000412,
+      "inventory_mtm": -10.52200000000008,
+      "residual_inventory_mtm": 0.9614999999995408,
+      "total_fee": -5.0465974000000005,
+      "net_pnl": -0.9174025999996713,
+      "accounting_error": 3.552713678800501e-15,
+      "spread_capture_bps": 0.4515914029520576,
+      "inventory_mtm_bps": -1.0424845857527767,
+      "fee_bps": -0.5000000000000001,
+      "net_pnl_bps": -0.09089318280071948,
+      "markouts": {
+        "1s": {
+          "markout_pnl": -9.745500000000249,
+          "markout_bps": -0.9655515615333461,
+          "adverse_selection_cost": 9.745500000000249,
+          "realized_spread_pnl": -5.187499999999837,
+          "realized_spread_bps": -0.5139601585812885
+        },
+        "5s": {
+          "markout_pnl": -10.43599999999973,
+          "markout_bps": -1.0339639932442135,
+          "adverse_selection_cost": 10.43599999999973,
+          "realized_spread_pnl": -5.877999999999318,
+          "realized_spread_bps": -0.5823725902921558
+        },
+        "30s": {
+          "markout_pnl": -11.483499999999621,
+          "markout_bps": -1.1377467915312227,
+          "adverse_selection_cost": 11.483499999999621,
+          "realized_spread_pnl": -6.925499999999209,
+          "realized_spread_bps": -0.6861553885791651
+        }
+      }
+    }
+  },
+  "hft_replay_reference": {
+    "variant": "glft_micro_guarded",
+    "final_pnl": 1.995785500000265,
+    "position_std_lots": 1.0569973572024172,
+    "n_fills_logged": 1515,
+    "n_submitted": 36692,
+    "fill_rate": 0.04128965442058214,
+    "order_to_trade_ratio": 24.219141914191418,
+    "attribution": {
+      "n_fills": 1515,
+      "notional_traded": 142395.71,
+      "gross_trading_pnl": -5.123999999999958,
+      "spread_capture": 4.62399999999996,
+      "inventory_mtm": -9.747999999999923,
+      "residual_inventory_mtm": -0.5985000000001328,
+      "total_fee": -7.119785500000001,
+      "net_pnl": 1.9957855000000428,
+      "accounting_error": 5.329070518200751e-15,
+      "spread_capture_bps": 0.3247288840373042,
+      "inventory_mtm_bps": -0.684571185466186,
+      "fee_bps": -0.5000000000000001,
+      "net_pnl_bps": 0.14015769857111868,
+      "markouts": {
+        "1s": {
+          "markout_pnl": -9.025000000000073,
+          "markout_bps": -0.6337971839179758,
+          "adverse_selection_cost": 9.025000000000073,
+          "realized_spread_pnl": -4.4010000000001135,
+          "realized_spread_bps": -0.3090682998806715
+        },
+        "5s": {
+          "markout_pnl": -10.072499999999891,
+          "markout_bps": -0.7073597933533174,
+          "adverse_selection_cost": 10.072499999999891,
+          "realized_spread_pnl": -5.448499999999932,
+          "realized_spread_bps": -0.3826309093160133
+        },
+        "30s": {
+          "markout_pnl": -9.14949999999979,
+          "markout_bps": -0.6425404248484586,
+          "adverse_selection_cost": 9.14949999999979,
+          "realized_spread_pnl": -4.52549999999983,
+          "realized_spread_bps": -0.3178115408111544
+        }
+      }
+    }
+  },
+  "fill_rate_reconciliation": {
+    "backtest_fill_rate": 0.04128965442058214,
+    "live_fill_rate": 0.13177914110429448,
+    "fill_rate_ratio_live_over_bt": 3.191577719735164,
+    "fill_rate_diff_pp": 9.048948668371235,
+    "backtest_fills_per_min": 12.63201778765981,
+    "live_fills_per_min": 8.954974986103391,
+    "backtest_order_to_trade_ratio": 24.219141914191418,
+    "live_order_to_trade_ratio": 7.588454376163873
+  }
+}

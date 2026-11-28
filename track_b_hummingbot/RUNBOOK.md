@@ -169,4 +169,31 @@ python track_b_hummingbot/parse_hummingbot_logs.py --make-sample
 - **时间戳单位**：Hummingbot 成交时间戳为毫秒；解析器会自动归一化为相对秒。
 - **两段运行长度不一致**：会影响可比性；尽量等长、相邻。
 - **容器内找不到脚本**：确认 `docker-compose.yml` 的挂载路径与本文件同级，且
-  `as_market_making.py` 存在。
+  `as_market_making.py` / `glft_market_making.py` 存在。
+
+---
+
+## 进阶：运行 GLFT + 微结构 + 风控版本并做回放-实盘对账（第 3–4 层）
+
+`docker-compose.yml` 已同步挂载 `glft_market_making.py`，并在 `hb-files/conf/scripts/glft_conf.yml` 预置配置：
+
+```bash
+cd track_b_hummingbot
+# 1) 在 Docker 中 headless 运行 GLFT 纸面交易（例如 2 小时 = 7200 秒，写入 data/glft_telemetry.jsonl）
+docker compose run --rm --no-TTY --entrypoint bash hummingbot -lc \
+  "cd /home/hummingbot && timeout 7200 env PYTHONPATH=/home/hummingbot CONFIG_PASSWORD=aspass123 \
+   /opt/conda/envs/hummingbot/bin/python bin/hummingbot_quickstart.py -p aspass123 --v2 glft_conf.yml --headless"
+
+# 2) 用遥测日志计算 1s/5s/30s markout 归因并核对与 hftbacktest 回放的成交率偏差
+cd ..
+python track_b_hummingbot/reconcile_live_vs_replay.py \
+  --telemetry track_b_hummingbot/hb-files/data/glft_telemetry.jsonl \
+  --replay-summary results/track_a_glft_btcusdt_l2_summary.json
+
+# 3) （推荐，免 Docker）原生 Python 实时 WebSocket L2 纸面做市 + 1s/5s/30s markout 归因与回放对账
+#    --duration 120 为快速校验；可设为 86400（24 小时）或多天连续运行
+python track_b_hummingbot/run_live_glft_paper.py --symbol ETHUSDT --duration 120 --cooldown 32
+
+# 4) （离线同源对比）在真实 Tardis L2 上以 Hummingbot 1s 刷新 + 100ms 延迟口径做同源对账
+python track_b_hummingbot/run_glft_reconciliation.py
+```

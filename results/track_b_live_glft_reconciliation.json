@@ -1,0 +1,74 @@
+{
+  "live_telemetry": {
+    "path": "results/track_b_live_glft_telemetry.jsonl",
+    "duration_seconds": 119.4474447,
+    "n_fills": 69,
+    "n_submitted": 119,
+    "attribution": {
+      "n_fills": 69,
+      "notional_traded": 5911.808000000001,
+      "gross_trading_pnl": -0.7717500000000201,
+      "spread_capture": 0.0730000000000473,
+      "inventory_mtm": -0.8447500000000674,
+      "residual_inventory_mtm": -0.5870000000000006,
+      "total_fee": -0.2955904000000001,
+      "net_pnl": -0.47615960000002006,
+      "accounting_error": 0.0,
+      "spread_capture_bps": 0.12348168276108984,
+      "inventory_mtm_bps": -1.4289198837311146,
+      "fee_bps": -0.5000000000000001,
+      "net_pnl_bps": -0.8054382009700247,
+      "markouts": {
+        "1s": {
+          "markout_pnl": -0.9900000000000545,
+          "markout_bps": -1.6746146018274857,
+          "adverse_selection_cost": 0.9900000000000545,
+          "realized_spread_pnl": -0.9170000000000071,
+          "realized_spread_bps": -1.5511329190663956
+        },
+        "5s": {
+          "markout_pnl": -1.052250000000049,
+          "markout_bps": -1.7799123381545017,
+          "adverse_selection_cost": 1.052250000000049,
+          "realized_spread_pnl": -0.9792500000000017,
+          "realized_spread_bps": -1.656430655393412
+        },
+        "30s": {
+          "markout_pnl": -0.25775000000006676,
+          "markout_bps": -0.4359918319405277,
+          "adverse_selection_cost": 0.25775000000006676,
+          "realized_spread_pnl": -0.18475000000001945,
+          "realized_spread_bps": -0.31251014917943787
+        }
+      }
+    }
+  },
+  "reconciliation": {
+    "replay_variant": "glft_micro_guarded",
+    "comparison": {
+      "backtest_fill_rate": 0.008196081492467411,
+      "live_fill_rate": 0.5798319327731093,
+      "fill_rate_ratio_live_over_bt": 70.74501800720289,
+      "fill_rate_diff_pp": 57.163585128064184,
+      "backtest_fills_per_min": 3.5009724923589887,
+      "live_fills_per_min": 34.659594522075196,
+      "backtest_order_to_trade_ratio": 122.00952380952381,
+      "live_order_to_trade_ratio": 1.7246376811594204
+    }
+  },
+  "session": {
+    "market": "spot-vision",
+    "symbol": "ETHUSDT",
+    "quote_duration_s": 90.0,
+    "markout_tail_s": 32.0,
+    "n_depth_msgs": 1202,
+    "n_market_trades": 5569,
+    "n_submitted": 119,
+    "n_canceled": 49,
+    "n_fills": 69,
+    "final_inventory_lots": -1.0,
+    "final_sigma_ticks": 70.31377103235928,
+    "final_A": 1.4285177101305697,
+    "final_k_ticks": 0.015924853338971222
+  }
+}

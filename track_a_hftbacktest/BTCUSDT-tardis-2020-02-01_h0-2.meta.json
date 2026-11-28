@@ -1,0 +1,17 @@
+{
+  "exchange": "binance-futures",
+  "symbol": "BTCUSDT",
+  "date": "2020-02-01",
+  "start_hour": 0.0,
+  "end_hour": 2.0,
+  "duration_seconds": 7197.501,
+  "n_events": 2168509,
+  "n_trades": 20031,
+  "n_depth_events": 2123838,
+  "tick_size": 0.1,
+  "lot_size": 0.001,
+  "price_min": 7907.0,
+  "price_max": 10820.0,
+  "feed_type": "full_l2",
+  "source": "tardis.dev binance-futures (trades + incremental_book_L2, full multi-level L2)"
+}

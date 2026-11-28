@@ -149,7 +149,7 @@ Track C 的默认命令运行 `gamma = 0.1, 1, 10` 三组参数，每组 1000 �
 | 分钟 bar 仍不是 Level2 | Tushare 1 分钟数据没有订单簿、逐笔成交和队列位置 |
 | 成交强度未由真实订单簿估计 | Track C 保留论文的 `A exp(-k delta)` 假设 |
 | 参数有尺度问题 | `gamma` 在不同价格单位、波动单位、时间尺度下不能机械照搬 |
-| Track 0 高 gamma 利润均值敏感 | 本地 300 路径烟测中库存 std 与论文一致，但 `gamma=0.5` 利润均值对仿真细节敏感，应以 1000 路径正式结果和库存风险指标为主 |
+| Track 0 高 gamma 利润均值敏感 | `results/` 与 `report/tables.tex` 为 1000 路径正式结果；`gamma=0.5` 利润均值对离散时间截断等仿真细节敏感，验证应结合库存风险指标 |
 | 不是交易建议 | 本项目是论文复现和方法论研究，不构成实盘策略建议 |
 
 ### 项目结构
@@ -193,6 +193,9 @@ python track_c_tushare_etf/run_tushare_minute.py \
   --gamma 10 \
   --spread-scale 0.01
 
+# 冻结校准与执行敏感性验证（离线，使用仓库缓存的 510300.SH 1 分钟数据）
+python track_c_tushare_etf/execution_validation.py
+
 # 单元测试
 python -m pytest
 ```
@@ -205,7 +208,7 @@ python -m pytest
 
 This repository reproduces Marco Avellaneda and Sasha Stoikov's classic market-making paper, **High-frequency trading in a limit order book**. The central mechanism is inventory-aware quoting: a market maker shifts quotes around a reservation price instead of quoting symmetrically around the mid-price.
 
-The new Tushare track calibrates the model scale from the CSI 300 ETF proxy `510300.SH` and adds a minute-level proxy backtest. Using **196,415** one-minute bars from `2023-01-03` to `2026-06-29`, inventory-skewed quoting produces 12,652 fills and inventory standard deviation of **2.58**, while the symmetric benchmark produces 9,901 fills, inventory standard deviation of **11.82**, and a much larger absolute inventory load.
+The historical Tushare track calibrates the model scale from the CSI 300 ETF proxy `510300.SH` and adds a minute-level proxy backtest. Using **196,415** one-minute bars from `2023-01-03` to `2026-06-29`, the original whole-sample C2 calibration produces 12,652 fills and inventory standard deviation of **2.58** for inventory-skewed quoting, versus 9,901 fills and inventory standard deviation of **11.82** for the symmetric benchmark. Those C2 numbers are historical whole-sample demonstrations; see the top of this README for the later frozen-calibration, fee- and conservative-fill evaluation (`execution_validation.py`).
 
 ### Navigation
 
@@ -355,6 +358,9 @@ python track_c_tushare_etf/run_tushare_minute.py \
   --gamma 10 \
   --spread-scale 0.01
 
+# Frozen-calibration and execution sensitivity check (offline on cached 510300.SH 1-min bars)
+python track_c_tushare_etf/execution_validation.py
+
 python -m pytest
 ```
 
@@ -368,5 +374,69 @@ MIT License.
 
 Run `python track_a_hftbacktest/run_suite_backtest.py`. The comparison uses
 `hftbacktest 2.4.x` for latency, risk-adverse queueing, post-only orders,
-matching, and fees, and writes to `results/hftbacktest/`. Its supplied feed is
-reproducible synthetic L2, not historical 510300.SH Level2.
+matching, and fees, and writes `results/track_a_summary.json` (and
+`results/track_a_timeseries.npz`; `results/hftbacktest/summary.json` is the
+frozen 2026-07-12 framework check snapshot). Its supplied feed is reproducible
+synthetic L2, not historical 510300.SH Level2.
+
+---
+
+## 四层完整复现扩展：真实 Tardis L2 + GLFT + 微结构 Alpha + 损益归因
+
+为解决 `510300.SH` 1 分钟 OHLC 口径下的三项结构错配（费率与 1 tick 价差倒挂、分钟 bar 缺失盘口队列并放大逆向选择、A 股 ETF T+1 与无漂移假设错配），本仓库参考 `nkaz001/hftbacktest` GLFT 与 OBI/微价格实践及 Hummingbot v2 架构，补齐第 2–4 层工程与实证链路（与前述课程主样本 `510300.SH` 严格分轨）：
+
+### 模块架构
+
+| 层级 | 新增模块 | 核心功能 |
+|---|---|---|
+| 第 2 层（真实多档 L2 + 经验校准） | `track_a_hftbacktest/download_tardis_l2.py`、`track_a_hftbacktest/record_binance_l2.py`、`src/glft_model.py` | 流式拉取 Tardis.dev 每月 1 日免费全量 `binance-futures` `incremental_book_L2 + trades`（亦兼容本地 WebSocket L2 录制 JSONL），按先成交后深度的撮合时序生成 `hftbacktest` `.npz`；实证拟合高频实现波动率 $\sigma$ 与到达强度 $\lambda(\delta)=Ae^{-k\delta}$ |
+| 第 3 层（GLFT + 微结构 + 风控） | `track_a_hftbacktest/run_glft_hft.py` | 采用 GLFT (2013) 稳态渐近解 $(c_1, c_2)$ + 硬库存上限消除尾盘边界效应；加入按波动率尺度归一化的微价格/5档 OBI/OFI/成交不平衡（TFI）公允价修正与毒性加宽、费率感知最小盈利价差下限、非对称撤单迟滞（防逆向选择立即撤回 + 被动加价节流控 OTR） |
+| 第 4 层（长周期对照 + 损益归因） | `src/pnl_attribution.py`、`track_b_hummingbot/run_live_glft_paper.py`、`track_b_hummingbot/glft_market_making.py`、`track_b_hummingbot/reconcile_live_vs_replay.py` | 按 `净PnL = 价差捕获 + 30s Markout + 残余库存市值波动 - 费率/返佣` 精确拆解（恒等式误差 $<10^{-14}$），提供免 Docker 原生实时 WebSocket L2 纸面做市与 Hummingbot v2 脚本，输出 1s/5s/30s markout 与回放-实时成交率/OTR 对照 |
+
+### 真实 Tardis 全量 L2 实证结果（Binance USD-M 永续，10 ms 延迟，概率队列模型）
+
+1. **BTCUSDT 2020-02-01 00:00–02:00 UTC**（2,168,509 条真实 L2 事件，7,196 秒，每笔 `0.01 BTC`；校准 $\sigma=10.89$ tick/$\sqrt{\text{s}}$，$A=0.424$/s，$k=0.1239$/tick，$R^2=0.997$）：
+
+| 变体（-0.5 bp Maker 返佣） | 净 PnL (USDT) | 库存 std (手) | 成交笔数 | OTR | 价差捕获 | 5s Markout | 30s Markout | 费率/返佣 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `symmetric` | +3.82 | 10.16 | 1,044 | 51.9 | +9.78 | -17.65 | -10.13 | -4.91 |
+| `as_naive` | -1.05 | 0.79 | 566 | 100.8 | +6.30 | -10.61 | -10.24 | -2.66 |
+| `glft_calibrated` | -0.59 | 0.74 | 1,361 | 42.4 | +9.30 | -16.16 | -16.53 | -6.40 |
+| **`glft_micro_guarded`** | **+2.00** | **1.06** | 1,515 | **24.2** | +4.62 | **-10.07** | **-9.15** | -7.12 |
+
+费率敏感性（`glft_micro_guarded`，BTCUSDT）：`-0.5 bp` 返佣 `+2.00 USDT`（`+0.14 bps`）；`0 bp` VIP `-5.12 USDT`（`-0.36 bps`）；`+2.0 bp` 普通 Maker `-7.33 USDT`（`-2.17 bps`）。
+
+2. **ETHUSDT 2024-05-01 00:00–01:00 UTC**（5,770,653 条真实 L2 事件，3,599 秒，高波下跌 `-48.7 bps`，每笔 `0.1 ETH`；校准 $\sigma=35.11$ tick/$\sqrt{\text{s}}$，$A=0.863$/s，$k=0.0312$/tick，$R^2=0.946$）：
+
+| 变体（-0.5 bp Maker 返佣） | 净 PnL (USDT) | 库存 std (手) | 成交笔数 | 价差捕获 | 5s Markout | 30s Markout | 费率/返佣 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `symmetric` | -7.07 | 7.96 | 186 | +9.22 | -12.60 | -10.01 | -2.79 |
+| `as_naive` | -23.28 | 1.70 | 2,266 | +39.14 | -99.50 | -93.60 | -34.03 |
+| `glft_calibrated` | -2.63 | 0.27 | 344 | +9.04 | -17.67 | -18.29 | -5.17 |
+| **`glft_micro_guarded`** | **-0.84** | **0.24** | 210 | +6.89 | **-11.47** | **-12.58** | -3.15 |
+
+<p align="center"><img src="figures/fig10_glft_l2_attribution.png" width="880" alt="GLFT real Tardis L2 ablation and PnL attribution"></p>
+
+### 复现命令（第 2–4 层）
+
+```bash
+# 1. 流式下载 Tardis 每月 1 日免费完整 L2 + 逐笔成交（无需 API Key）
+python track_a_hftbacktest/download_tardis_l2.py --symbol BTCUSDT --date 2020-02-01 --start-hour 0 --end-hour 2
+python track_a_hftbacktest/download_tardis_l2.py --symbol ETHUSDT --date 2024-05-01 --start-hour 0 --end-hour 1
+
+# 2. 运行 GLFT 滚动校准 + 微结构 Alpha + 风控四档消融与费率/队列敏感性
+python track_a_hftbacktest/run_glft_hft.py \
+  --feed track_a_hftbacktest/BTCUSDT-tardis-2020-02-01_h0-2.npz \
+  --order-qty 0.01 --out-prefix track_a_glft_btcusdt_l2
+
+# 3. （可选）本地录制任意日期的 Binance 实时 L2（默认走无地区限制的 spot-vision 镜像）并转成 hftbacktest 格式
+python track_a_hftbacktest/record_binance_l2.py --symbol ETHUSDT --market spot-vision --duration 3600
+python track_a_hftbacktest/download_tardis_l2.py --from-recorded-jsonl data/raw/ETHUSDT_l2_ws.jsonl --symbol ETHUSDT
+
+# 4. 第 4 层：免 Docker 原生实时 WebSocket L2 纸面做市（--duration 可设为 86400 跑全天）与回放对账
+python track_b_hummingbot/run_live_glft_paper.py --symbol ETHUSDT --duration 90 --cooldown 32
+python track_b_hummingbot/run_glft_reconciliation.py
+python track_b_hummingbot/reconcile_live_vs_replay.py \
+  --telemetry results/track_b_live_glft_telemetry.jsonl \
+  --replay-summary results/track_a_glft_ethusdt_l2_summary.json
+```

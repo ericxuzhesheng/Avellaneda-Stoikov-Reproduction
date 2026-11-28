@@ -1,0 +1,17 @@
+{
+  "exchange": "binance-futures",
+  "symbol": "ETHUSDT",
+  "date": "2024-05-01",
+  "start_hour": 0.0,
+  "end_hour": 1.0,
+  "duration_seconds": 3599.845,
+  "n_events": 5770653,
+  "n_trades": 180333,
+  "n_depth_events": 5299665,
+  "tick_size": 0.01,
+  "lot_size": 0.001,
+  "price_min": 282.56,
+  "price_max": 30602.0,
+  "feed_type": "full_l2",
+  "source": "tardis.dev binance-futures (trades + incremental_book_L2, full multi-level L2)"
+}
