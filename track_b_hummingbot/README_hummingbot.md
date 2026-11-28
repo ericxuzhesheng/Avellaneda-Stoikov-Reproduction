@@ -5,7 +5,7 @@
 ## 两个交付物
 
 1. **`as_market_making.py`** — 可直接放入真实 Hummingbot 运行时的 v2 脚本
-   （`ScriptStrategyBase` + `OrderCandidate`）。它显式实现 A–S 的保留价（式 3.17）
+   （`StrategyV2Base` + `StrategyV2ConfigBase` + `OrderCandidate`）。它显式实现 A–S 的保留价（式 3.17）
    与最优价差（式 3.18），并暴露 `gamma / kappa / horizon / inventory_skew` 参数，
    把"论文 ↔ Hummingbot"的映射写在明处。把 `inventory_skew=False` 即得论文的
    "symmetric" 基准。Hummingbot 内置的 `avellaneda_market_making` 策略用的是同一套

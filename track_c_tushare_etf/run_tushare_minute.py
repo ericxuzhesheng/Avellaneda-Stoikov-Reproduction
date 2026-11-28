@@ -9,7 +9,9 @@ daily-only calibration by using the real intraday path and minute cadence.
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -19,13 +21,26 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import tushare as ts
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 
+def _default_end_date() -> str:
+    return dt.date.today().strftime("%Y%m%d")
+
+
 def fetch_minute_bars(ts_code: str, start_date: str, end_date: str) -> pd.DataFrame:
+    token = os.environ.get("TUSHARE_TOKEN")
+    if not token:
+        raise RuntimeError(
+            "TUSHARE_TOKEN is not set. Set it in the local environment before running Track C."
+        )
+    import tushare as ts
+
+    ts.set_token(token)
+    api = ts.pro_api(token)
+
     start = pd.to_datetime(start_date, format="%Y%m%d")
     end = pd.to_datetime(end_date, format="%Y%m%d")
     frames = []
@@ -34,6 +49,7 @@ def fetch_minute_bars(ts_code: str, start_date: str, end_date: str) -> pd.DataFr
         chunk_end = min(month_start + pd.offsets.MonthEnd(0), end)
         df = ts.pro_bar(
             ts_code=ts_code,
+            api=api,
             start_date=chunk_start.strftime("%Y%m%d"),
             end_date=chunk_end.strftime("%Y%m%d"),
             freq="1min",
@@ -169,18 +185,22 @@ def plot_inventory(path_df: pd.DataFrame, output: Path) -> None:
     plt.close(fig)
 
 
-def main() -> None:
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser()
     parser.add_argument("--ts-code", default="510300.SH")
     parser.add_argument("--start-date", default="20230101")
-    parser.add_argument("--end-date", default="20260605")
+    parser.add_argument("--end-date", default=_default_end_date())
     parser.add_argument("--gamma", type=float, default=10.0)
     parser.add_argument("--k", type=float, default=1.5)
     parser.add_argument("--base-fill-prob", type=float, default=0.75)
     parser.add_argument("--spread-scale", type=float, default=0.01)
     parser.add_argument("--inventory-limit", type=int, default=20)
     parser.add_argument("--seed", type=int, default=20260706)
-    args = parser.parse_args()
+    return parser
+
+
+def main() -> None:
+    args = build_parser().parse_args()
 
     slug = args.ts_code.replace(".", "_")
     raw_dir = ROOT / "data" / "raw"
